@@ -12,47 +12,38 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.45;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--blue);text-decoration:none}
-  .topbar{
-    background:#0f172a; color:#e5e7eb; padding:12px 22px; display:flex; align-items:center; gap:18px;
-    position:sticky; top:0; z-index:30;
-  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.45; -webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+  .topbar{background:#0f172a;color:#e5e7eb;padding:10px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:40;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-  .brand .logo{
-    width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);
-    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff
-  }
-  .brand small{display:block;font-weight:400;font-size:11px;color:#94a3b8;letter-spacing:.2px}
-  .topbar nav{display:flex;gap:4px;margin-left:10px}
-  .topbar nav button{
-    background:transparent;border:0;color:#cbd5e1;padding:8px 12px;border-radius:8px;cursor:pointer;
-    font-size:13px;font-weight:500
-  }
+  .brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
+  .brand small{display:block;font-weight:400;font-size:11px;color:#94a3b8}
+  .topbar nav{display:flex;gap:4px;margin-left:6px}
+  .topbar nav button{background:transparent;border:0;color:#cbd5e1;padding:7px 11px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500}
   .topbar nav button:hover{background:#1e293b;color:#fff}
   .topbar nav button.active{background:#1e293b;color:#fff;box-shadow:inset 0 -2px 0 #3b82f6}
-  .topbar .spacer{flex:1}
-  .topbar .meta{font-size:12px;color:#94a3b8;text-align:right;line-height:1.35}
-  .avatars{display:flex;gap:-6px}
+  .spacer{flex:1}
+  .who{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#94a3b8}
+  .who select{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:5px 7px;font-size:12px;outline:none;max-width:190px}
+  .tbtn{background:#1e293b;border:1px solid #334155;color:#cbd5e1;border-radius:9px;padding:6px 10px;font-size:12px;cursor:pointer}
+  .tbtn:hover{background:#273449;color:#fff}
+  .tbtn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+  .tbtn.primary:hover{background:#1d4ed8}
+  .sync{font-size:11px;color:#94a3b8;min-width:118px;text-align:right}
+  .sync b{color:#6ee7b7;font-weight:600}
+  .avatars{display:flex}
   .avatars .av{margin-left:-8px;border:2px solid #0f172a}
-  .av{
-    width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-    color:#fff;font-size:11px;font-weight:700;background:#475569;letter-spacing:.3px;flex:0 0 auto
-  }
+  .av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    color:#fff;font-size:11px;font-weight:700;background:#475569;letter-spacing:.3px;flex:0 0 auto}
   .layout{display:flex;align-items:flex-start;gap:16px;padding:16px 18px 40px}
-  .sidebar{width:250px;flex:0 0 250px;position:sticky;top:76px}
+  .sidebar{width:250px;flex:0 0 250px;position:sticky;top:74px}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
   .panel + .panel{margin-top:12px}
   .panel h3{margin:0;padding:12px 14px 8px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
   .panel .body{padding:0 10px 10px}
-  .filter{
-    display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:9px;border:0;background:transparent;
-    cursor:pointer;font-size:13px;color:#374151;text-align:left
-  }
+  .filter{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:9px;border:0;background:transparent;cursor:pointer;font-size:13px;color:#374151;text-align:left}
   .filter:hover{background:#f1f5f9}
   .filter.active{background:#eef2ff;color:#1e3a8a;font-weight:600}
   .filter .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
@@ -61,26 +52,28 @@
   .search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;outline:none}
   .search:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}
   .main{flex:1;min-width:0}
-  .board-head{display:flex;align-items:center;gap:12px;margin:0 0 12px 2px}
+  .board-head{display:flex;align-items:center;gap:12px;margin:0 0 12px 2px;flex-wrap:wrap}
   .board-head h1{font-size:19px;margin:0;font-weight:750}
   .board-head .sub{color:var(--muted);font-size:12.5px}
   .chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-  .chip{
-    background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11.5px;color:#4b5563;
-    box-shadow:var(--shadow)
-  }
+  .chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11.5px;color:#4b5563;box-shadow:var(--shadow)}
+  .mode{font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+  .mode.server{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+  .mode.local{background:#fffbeb;border-color:#fde68a;color:#92400e}
   .board{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:12px;align-items:start}
-  .col{background:#e9edf4;border-radius:14px;padding:10px;min-height:120px}
+  .col{background:#e9edf4;border-radius:14px;padding:10px;min-height:140px;transition:background .12s, box-shadow .12s}
+  .col.dragover{background:#dbeafe;box-shadow:inset 0 0 0 2px #93c5fd}
   .col-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}
   .col-head .name{font-weight:700;font-size:13px;color:#334155}
   .col-head .n{background:#fff;border-radius:99px;padding:1px 7px;font-size:11px;color:#475569;font-weight:600}
   .col-head .bar{height:4px;border-radius:99px;flex:0 0 18px}
-  .card{
-    background:#fff;border-radius:11px;padding:10px 11px 9px;box-shadow:var(--shadow);border:1px solid #eef1f6;
-    margin-bottom:8px;cursor:pointer;transition:transform .08s ease, box-shadow .12s ease;border-left:3px solid #cbd5e1
-  }
+  .col-add{margin-left:auto;border:0;background:#fff;color:#64748b;width:22px;height:22px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;box-shadow:var(--shadow)}
+  .col-add:hover{color:#1d4ed8;background:#eff6ff}
+  .card{background:#fff;border-radius:11px;padding:10px 11px 9px;box-shadow:var(--shadow);border:1px solid #eef1f6;margin-bottom:8px;cursor:pointer;transition:transform .08s, box-shadow .12s;border-left:3px solid #cbd5e1}
   .card:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,24,40,.10)}
-  .card .id{font-size:10.5px;color:#94a3b8;font-weight:600;letter-spacing:.3px}
+  .card.dragging{opacity:.45;transform:rotate(1deg)}
+  .card .id{font-size:10.5px;color:#94a3b8;font-weight:600;letter-spacing:.3px;display:flex;gap:6px;align-items:center}
+  .card .id .mine{color:#1d4ed8;background:#eff6ff;padding:0 5px;border-radius:99px;font-size:9.5px}
   .card .ttl{font-size:13px;font-weight:600;margin:3px 0 7px;color:#1f2937}
   .card .foot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
   .card .foot .av{width:22px;height:22px;font-size:9.5px}
@@ -88,13 +81,9 @@
   .card .foot .due.late{color:#b91c1c}
   .epic{display:inline-block;font-size:10.5px;font-weight:600;padding:1.5px 7px;border-radius:99px;margin-bottom:2px}
   .badge-cm{display:inline-flex;align-items:center;gap:3px;color:#64748b}
-  .empty{padding:26px 8px;text-align:center;color:#94a3b8;font-size:12.5px}
-  /* таблица */
+  .empty{padding:22px 8px;text-align:center;color:#94a3b8;font-size:12.5px}
   table.list{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-  table.list th{
-    text-align:left;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#64748b;
-    background:#f8fafc;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700
-  }
+  table.list th{text-align:left;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#64748b;background:#f8fafc;padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}
   table.list td{padding:9px 12px;border-bottom:1px solid #f1f5f9;font-size:12.5px;vertical-align:top}
   table.list tr:hover td{background:#f8fafc}
   .st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
@@ -102,15 +91,14 @@
   .st.in_progress{background:#dbeafe;color:#1e40af}
   .st.review{background:#fef3c7;color:#92400e}
   .st.backlog{background:#f1f5f9;color:#475569}
-  /* журнал */
   .feed{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:6px 0}
   .feed .day{padding:10px 16px 2px;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:.5px;text-transform:uppercase}
   .ev{display:flex;gap:10px;padding:8px 16px;align-items:flex-start;border-top:1px solid #f8fafc}
-  .ev .time{width:42px;flex:0 0 42px;font-size:11px;color:#94a3b8;padding-top:2px}
+  .ev .time{width:44px;flex:0 0 44px;font-size:11px;color:#94a3b8;padding-top:2px}
   .ev .txt{font-size:12.5px;color:#374151}
   .ev .txt b{font-weight:650}
   .ev .txt .id{font-size:11px;color:#94a3b8}
-  /* метрики */
+  .ev .tag{font-size:10px;padding:1px 6px;border-radius:99px;background:#f1f5f9;color:#64748b;margin-right:6px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
   .kpi{background:#fff;border-radius:12px;padding:14px;box-shadow:var(--shadow);border:1px solid #eef1f6}
   .kpi .v{font-size:26px;font-weight:800;letter-spacing:-.5px}
@@ -129,37 +117,50 @@
   .row-line .n{color:#64748b;font-size:11.5px;width:44px;text-align:right}
   .row-line .track{flex:0 0 130px;height:7px;border-radius:99px;background:#eef2f7;overflow:hidden}
   .row-line .track > i{display:block;height:100%;border-radius:99px}
-  /* модалка */
-  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+  .overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:34px 16px;overflow:auto}
   .overlay.open{display:flex}
-  .modal{background:#fff;border-radius:16px;max-width:760px;width:100%;box-shadow:0 20px 50px rgba(15,23,42,.30);overflow:hidden}
+  .modal{background:#fff;border-radius:16px;max-width:820px;width:100%;box-shadow:0 20px 50px rgba(15,23,42,.30);overflow:hidden}
   .modal .mh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
   .modal .mh h2{font-size:17px;margin:0 0 4px;line-height:1.3}
   .modal .mh .sub{font-size:12px;color:var(--muted)}
   .modal .mh .x{margin-left:auto;border:0;background:#f1f5f9;border-radius:9px;width:32px;height:32px;cursor:pointer;font-size:16px;color:#64748b}
   .modal .mb{padding:16px 20px 20px}
-  .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-  .field{background:#f8fafc;border:1px solid #eef1f6;border-radius:10px;padding:8px 10px}
-  .field .k{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;font-weight:700}
-  .field .v{font-size:12.5px;font-weight:600;margin-top:2px}
-  .cm{display:flex;gap:10px;padding:10px 0;border-top:1px solid #f1f5f9}
+  .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#94a3b8;font-weight:700}
+  .field input,.field select,.field textarea{border:1px solid #e2e8f0;border-radius:9px;padding:7px 9px;font-size:12.5px;font-family:inherit;color:#1f2937;outline:none;background:#fff;width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}
+  .field.wide{grid-column:span 3}
+  .cm{display:flex;gap:10px;padding:9px 0;border-top:1px solid #f1f5f9}
   .cm .av{width:28px;height:28px;font-size:10px}
   .cm .who{font-size:12px;font-weight:650}
   .cm .when{font-size:11px;color:#94a3b8;margin-left:6px;font-weight:400}
-  .cm .body{font-size:12.5px;color:#374151;margin-top:2px}
-  .note{font-size:11.5px;color:#64748b;background:#f8fafc;border:1px dashed #dbe3ee;border-radius:10px;padding:9px 11px;margin:14px 0 0}
+  .cm .body{font-size:12.5px;color:#374151;margin-top:2px;white-space:pre-wrap}
+  .cmbox{display:flex;gap:8px;margin-top:12px}
+  .cmbox textarea{flex:1;min-height:62px;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:12.5px;font-family:inherit;resize:vertical;outline:none}
+  .cmbox textarea:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #dbeafe}
+  .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  .btn{border:0;border-radius:10px;padding:9px 14px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn.save{background:#2563eb;color:#fff}
+  .btn.save:hover{background:#1d4ed8}
+  .btn.ghost{background:#f1f5f9;color:#475569}
+  .btn.ghost:hover{background:#e2e8f0}
+  .btn.danger{background:#fff1f2;color:#be123c;margin-right:auto}
+  .btn.danger:hover{background:#ffe4e6}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:#0f172a;color:#e2e8f0;padding:9px 14px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.18s;z-index:80;box-shadow:0 10px 24px rgba(15,23,42,.3)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .hint{font-size:11.5px;color:#94a3b8;margin:10px 0 0}
   @media (max-width:1180px){ .board{grid-template-columns:repeat(2,1fr)} .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} }
   @media (max-width:820px){
     .layout{flex-direction:column} .sidebar{width:100%;flex:1 1 auto;position:static}
-    .board{grid-template-columns:1fr} .fields{grid-template-columns:repeat(2,1fr)}
-    .topbar{flex-wrap:wrap} .topbar .meta{display:none}
+    .board{grid-template-columns:1fr} .fields{grid-template-columns:repeat(2,1fr)} .field.wide{grid-column:span 2}
+    .topbar{gap:8px} .sync{display:none} .who{order:3}
   }
   @media print{
     body{background:#fff}
-    .topbar{position:static;background:#0f172a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .sidebar,.chips{display:none}
-    .board{grid-template-columns:repeat(2,1fr)}
-    .card{break-inside:avoid}
+    .topbar{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sidebar,.chips,.col-add,.who,.tbtn,.sync{display:none}
+    .board{grid-template-columns:repeat(2,1fr)} .card{break-inside:avoid}
   }
 </style>
 </head>
@@ -169,15 +170,23 @@
     <div class="logo">₽</div>
     <div>ФинСмарт<small>доска задач проекта</small></div>
   </div>
-  <nav>
+  <nav id="tabs">
     <button data-tab="board" class="active">Доска</button>
     <button data-tab="list">Список</button>
     <button data-tab="feed">Журнал</button>
     <button data-tab="team">Команда</button>
   </nav>
   <div class="spacer"></div>
+  <div class="who">Вы:
+    <select id="actorSelect"></select>
+  </div>
+  <button class="tbtn primary" id="btnNew">＋ Задача</button>
+  <button class="tbtn" id="btnExport">Экспорт</button>
+  <button class="tbtn" id="btnImport">Импорт</button>
+  <input type="file" id="fileInput" accept="application/json" hidden>
+  <button class="tbtn" id="btnReset" title="Вернуть исходные данные">Сброс</button>
+  <div class="sync" id="sync">—</div>
   <div class="avatars" id="topAvatars"></div>
-  <div class="meta" id="topMeta"></div>
 </div>
 
 <div class="layout" id="layout">
@@ -216,61 +225,158 @@
   <div class="modal">
     <div class="mh">
       <div>
-        <h2 id="mTitle"></h2>
+        <h2 id="mTitle">Задача</h2>
         <div class="sub" id="mSub"></div>
       </div>
-      <button class="x" onclick="closeModal()">✕</button>
+      <button class="x" id="mClose">✕</button>
     </div>
-    <div class="mb">
-      <div class="fields" id="mFields"></div>
-      <div id="mComments"></div>
-      <div class="note">Рабочая доска команды. Карточка хранит историю изменений и обсуждение по задаче.</div>
-    </div>
+    <div class="mb" id="mBody"></div>
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const DATA = {"project": "ФинСмарт", "subtitle": "Умный помощник для учёта личных финансов", "period": {"start": "2026-10-19", "end": "2026-11-29"}, "people": {"simonov": {"name": "Симонов Александр Михайлович", "short": "Симонов А.М.", "role": "Разработчик", "initials": "СА", "color": "#2563eb", "focus": "Архитектура клиента, парсер банковских выписок, логика учёта, сборка и репозиторий"}, "mukhin": {"name": "Мухин Илья Евгеньевич", "short": "Мухин И.Е.", "role": "Разработчик", "initials": "МИ", "color": "#7c3aed", "focus": "Дашборд и визуализация, копилка, локальный сервер и адаптивность"}, "kosobokova": {"name": "Кособокова Екатерина Дмитриевна", "short": "Кособокова Е.Д.", "role": "Аналитик", "initials": "КЕ", "color": "#0f766e", "focus": "Анализ аналогов, требования, три варианта ТЗ, отчётность по неделям"}, "lyu": {"name": "Лыу Ань Тхы", "short": "Лыу А.Т.", "role": "Дизайнер", "initials": "ЛА", "color": "#b45309", "focus": "Эскизы интерфейса, UI/UX-состояния, мобильная аналитика, макеты и дизайн-система"}}, "epics": {"E1": {"title": "E1 · Инфраструктура", "color": "#475569"}, "E2": {"title": "E2 · Импорт выписок", "color": "#0369a1"}, "E3": {"title": "E3 · Учёт операций", "color": "#1d4ed8"}, "E4": {"title": "E4 · Аналитика и дашборд", "color": "#7c3aed"}, "E5": {"title": "E5 · Копилка (цели)", "color": "#047857"}, "E6": {"title": "E6 · Требования и аналитика", "color": "#0f766e"}, "E7": {"title": "E7 · Дизайн и UX", "color": "#b45309"}, "E8": {"title": "E8 · Отчётность", "color": "#9a3412"}, "E9": {"title": "E9 · Подготовка КТ", "color": "#be123c"}}, "sprints": {"S-1": {"title": "Этап 1 · 05.10–25.10", "goal": "Аналитика рынка, декомпозиция, эскиз интерфейса"}, "S0": {"title": "Спринт 0 · 26.10–01.11", "goal": "Каркас, фиксация объёма, парсер выписок"}, "S1": {"title": "Спринт 1 · 02.11–08.11", "goal": "ТЗ, диаграмма расходов, стабилизация дашборда"}, "S2": {"title": "Спринт 2 · 09.11–15.11", "goal": "Умный радар, требования UC/FR, состояния импорта"}, "S3": {"title": "Спринт 3 · 16.11–22.11", "goal": "Копилка, мобильная аналитика, сверка поведения"}, "S4": {"title": "Спринт 4 · 23.11–29.11", "goal": "Релиз-кандидат и контрольная точка"}}, "columns": [{"id": "backlog", "title": "Бэклог"}, {"id": "in_progress", "title": "В работе"}, {"id": "review", "title": "На проверке"}, {"id": "done", "title": "Готово"}], "cards": [{"id": "FS-1", "sprint": "S0", "epic": "E1", "title": "Инициализировать репозиторий и правила работы", "assignee": "simonov", "created": "2026-10-26", "due": "2026-10-27", "done": "2026-10-27", "status": "done", "estimate": 2, "spent": 2.5, "comments": [{"date": "2026-10-26", "who": "simonov", "text": "Создал приватный репозиторий fexonchik/finsmart, ветка main. Коммиты на русском, Conventional Commits."}, {"date": "2026-10-27", "who": "kosobokova", "text": "Зафиксировала в PROJECT_MEMORY правило: сначала обсуждаем вариант, потом код."}]}, {"id": "FS-2", "sprint": "S0", "epic": "E1", "title": "Выбрать стек и структуру проекта", "assignee": "simonov", "created": "2026-10-26", "due": "2026-10-28", "done": "2026-10-28", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-10-27", "who": "simonov", "text": "React 19 + Vite + Tailwind 3 + Lucide. Бэкенд откладываем: сначала сквозной клиентский сценарий."}]}, {"id": "FS-3", "sprint": "S0", "epic": "E6", "title": "Зафиксировать P0/P1/P2 и критерии приёмки", "assignee": "kosobokova", "created": "2026-10-26", "due": "2026-10-29", "done": "2026-10-29", "status": "done", "estimate": 4, "spent": 4.5, "comments": [{"date": "2026-10-28", "who": "kosobokova", "text": "P0 — операции, категории, журнал, дашборд. P1 — цели и импорт CSV/XLSX. P2 — рекомендации и графики."}]}, {"id": "FS-4", "sprint": "S0", "epic": "E1", "title": "Подключить Tailwind, шрифты и базовый layout", "assignee": "mukhin", "created": "2026-10-27", "due": "2026-10-29", "done": "2026-10-29", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-10-29", "who": "mukhin", "text": "Боковая навигация и сетка карточек готовы, проверил на 1280 и 1920."}]}, {"id": "FS-5", "sprint": "S-1", "epic": "E7", "title": "Собрать эскиз интерфейса по фото-референсам", "assignee": "lyu", "created": "2026-10-21", "due": "2026-10-25", "done": "2026-10-25", "status": "done", "estimate": 10, "spent": 12, "comments": [{"date": "2026-10-24", "who": "lyu", "text": "9 состояний: обзор, журнал, цели, категории, модалка новой цели, вход. Собрала в HTML-эскиз."}, {"date": "2026-10-25", "who": "simonov", "text": "Эскиз читается, беру структуру карточек KPI за основу вёрстки."}]}, {"id": "FS-6", "sprint": "S0", "epic": "E2", "title": "Написать координатный парсер PDF Сбера", "assignee": "simonov", "created": "2026-10-28", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 14, "spent": 18, "comments": [{"date": "2026-10-30", "who": "simonov", "text": "pdfjs-dist: собираю строки по X/Y. Дата/время X<110, категория 130–355, сумма 355–480, остаток X>=480."}, {"date": "2026-11-01", "who": "simonov", "text": "Отсек блоки ЭЦП — номер сертификата больше не превращается в операцию на 40 601 ₽."}]}, {"id": "FS-7", "sprint": "S0", "epic": "E2", "title": "Синхронизировать категории со Сбером", "assignee": "simonov", "created": "2026-10-30", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "16 категорий 1:1 с приложением банка: переводы, супермаркеты, кафе, подписки, аптеки, питомцы, ЖКХ, транспорт, авто, одежда."}]}, {"id": "FS-8", "sprint": "S0", "epic": "E2", "title": "Зеркальное гашение переводов между своими картами", "assignee": "simonov", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 6, "spent": 7.5, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "Матчинг по сумме, дате и времени ±10 минут. Внесение наличных через банкомат исключено из гашения."}, {"date": "2026-11-01", "who": "mukhin", "text": "Проверил на выписке с арендой 46 000 ₽ — внешний перевод остаётся в расходах, как и должно."}]}, {"id": "FS-9", "sprint": "S0", "epic": "E2", "title": "Парсинг официального остатка по двум картам", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "10 168.27 + 930.28 = 11 098.55 ₽ — сходится с выпиской до копейки."}]}, {"id": "FS-10", "sprint": "S0", "epic": "E2", "title": "Дедупликация повторных выписок", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-02", "who": "simonov", "text": "Ключ: дата + сумма + тип + сигнатура описания. Дубликаты помечаю бейджем и снимаю галочку импорта."}, {"date": "2026-11-02", "who": "kosobokova", "text": "По ТЗ это отдельное правило BR-04 — поведение совпадает."}]}, {"id": "FS-11", "sprint": "S0", "epic": "E3", "title": "Сверстать журнал операций и быстрый ввод", "assignee": "mukhin", "created": "2026-10-29", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 9, "spent": 10, "comments": [{"date": "2026-11-01", "who": "mukhin", "text": "Список с типом, категорией, датой, источником, поиском и фильтром по типу. Удаление пока без подтверждения."}]}, {"id": "FS-12", "sprint": "S0", "epic": "E4", "title": "Собрать дашборд: KPI, структура трат, динамический период", "assignee": "mukhin", "created": "2026-10-31", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 12, "spent": 14, "comments": [{"date": "2026-11-02", "who": "mukhin", "text": "Месяцы строю из дат транзакций, а не из хардкода. Скрытие категорий < 3% и аккордеон."}]}, {"id": "FS-13", "sprint": "S0", "epic": "E3", "title": "Убрать демо-данные и подключить localStorage", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 2, "spent": 3, "comments": [{"date": "2026-11-02", "who": "simonov", "text": "Чистый старт: finsmart_tx, finsmart_goal, finsmart_balance. Кнопка полного сброса."}]}, {"id": "FS-14", "sprint": "S0", "epic": "E7", "title": "Отчёт дизайнера за неделю 1 (6 экранов)", "assignee": "lyu", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3.5, "comments": [{"date": "2026-11-01", "who": "lyu", "text": "Титул + 6 скриншотов текущего интерфейса, текстовой части почти нет — усилю в следующих неделях."}]}, {"id": "FS-15", "sprint": "S-1", "epic": "E8", "title": "Отчёт аналитика за 1 этап: рынок и реализуемость", "assignee": "kosobokova", "created": "2026-10-20", "due": "2026-10-24", "done": "2026-10-24", "status": "done", "estimate": 16, "spent": 18, "comments": [{"date": "2026-10-24", "who": "kosobokova", "text": "5 аналогов, границы MVP, формула полной стоимости, риски 152-ФЗ. Отдельно — запрет на психологические ярлыки."}]}, {"id": "FS-16", "sprint": "S1", "epic": "E6", "title": "Собрать 5 основных и 3 дополнительных референса", "assignee": "kosobokova", "created": "2026-11-04", "due": "2026-11-06", "done": "2026-11-06", "status": "done", "estimate": 10, "spent": 11, "comments": [{"date": "2026-11-05", "who": "kosobokova", "text": "Дзен-мани, CoinKeeper, Rocket Money, Едадил, YNAB + Monobank, Keepa, Duolingo. По каждому: что берём и что не берём."}]}, {"id": "FS-17", "sprint": "S1", "epic": "E4", "title": "Интерактивный SVG-донат структуры расходов", "assignee": "mukhin", "created": "2026-11-05", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 10, "spent": 13, "comments": [{"date": "2026-11-07", "who": "mukhin", "text": "Сектора на stroke-dasharray, без библиотек. Наведение на сектор подсвечивает строку списка и наоборот."}, {"date": "2026-11-08", "who": "lyu", "text": "Проверила палитру: цвет на диаграмме и в прогресс-баре совпадает, дальтоникам помогает подпись с процентом."}]}, {"id": "FS-18", "sprint": "S1", "epic": "E1", "title": "Починить доступность dev-сервера на Windows", "assignee": "mukhin", "created": "2026-11-06", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 1, "spent": 2, "comments": [{"date": "2026-11-07", "who": "mukhin", "text": "Vite слушал только IPv6 (::1), браузер по IPv4 получал ERR_CONNECTION_REFUSED. В vite.config.js добавил server.host = true."}]}, {"id": "FS-19", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 1 — инженерный (по WBS разработчика)", "assignee": "kosobokova", "created": "2026-11-06", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 12, "spent": 14, "comments": [{"date": "2026-11-07", "who": "kosobokova", "text": "86 требований по 5 разделам, статусы ✅/🟡/🔴, ER-модель, 7 групп API, 12 дефектов с привязкой к файлам."}]}, {"id": "FS-20", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 2 — продуктовый (сегменты и JTBD)", "assignee": "kosobokova", "created": "2026-11-07", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 10, "spent": 12, "comments": [{"date": "2026-11-07", "who": "kosobokova", "text": "5 сегментов, 14 модулей, 72 истории, 12 anti-requirements, метрики с порогами как гипотезы."}]}, {"id": "FS-21", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 3 — консолидированный", "assignee": "kosobokova", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 11, "spent": 13, "comments": [{"date": "2026-11-07", "who": "kosobokova", "text": "4 контура: Сейчас / Деньги / Планы / Экономия. Реестр решений D-01…D-14, подтверждённая экономия, индекс полноты данных."}, {"date": "2026-11-08", "who": "simonov", "text": "Из D-07 беру разделение «остаток на дату выписки» и «расчётный баланс» — это объясняет текущее поведение дашборда."}]}, {"id": "FS-22", "sprint": "S1", "epic": "E6", "title": "Сравнение трёх вариантов ТЗ и рекомендация", "assignee": "kosobokova", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 4, "spent": 4.5, "comments": [{"date": "2026-11-08", "who": "kosobokova", "text": "Комплект использовать вместе: вариант 3 — целевой, вариант 1 — рабочий на неделю, вариант 2 — объяснительный для защиты."}]}, {"id": "FS-23", "sprint": "S1", "epic": "E6", "title": "Три HTML-визуализации ТЗ", "assignee": "kosobokova", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-08", "who": "kosobokova", "text": "Каждый файл автономен: inline CSS, без CDN, работает офлайн по двойному клику, есть перекрёстная навигация."}]}, {"id": "FS-24", "sprint": "S1", "epic": "E8", "title": "Отчёт аналитика за 2 неделю", "assignee": "kosobokova", "created": "2026-11-08", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-11-08", "who": "kosobokova", "text": "4 страницы: что дал разбор референсов, сравнение вариантов, открытые D-02 и D-03, план на неделю 3."}]}, {"id": "FS-25", "sprint": "S1", "epic": "E8", "title": "Отчёт разработки за 2 неделю", "assignee": "mukhin", "created": "2026-11-08", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-08", "who": "mukhin", "text": "Донат, фикс Vite, состояние продукта и план следующего спринта."}]}, {"id": "FS-26", "sprint": "S1", "epic": "E7", "title": "Дизайн-разбор дашборда и правил фильтрации", "assignee": "lyu", "created": "2026-11-06", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 6, "spent": 6, "comments": [{"date": "2026-11-08", "who": "lyu", "text": "Зафиксировала: сумму и процент показывать рядом с названием, период выводить явно, продумать выбор сектора касанием."}]}, {"id": "FS-27", "sprint": "S2", "epic": "E4", "title": "Умный радар: безопасный дневной бюджет", "assignee": "mukhin", "created": "2026-11-09", "due": "2026-11-11", "done": "2026-11-11", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-10", "who": "mukhin", "text": "Остаток по картам / дни до конца месяца. Зоны «безопасно» и «высокий темп», кнопка сверки баланса."}]}, {"id": "FS-28", "sprint": "S2", "epic": "E4", "title": "Индикатор «Запас хода баланса» (Runway)", "assignee": "mukhin", "created": "2026-11-10", "due": "2026-11-12", "done": "2026-11-12", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-11", "who": "mukhin", "text": "Баланс / средний дневной расход. Если денег хватает меньше чем до конца месяца — предупреждение."}, {"date": "2026-11-12", "who": "kosobokova", "text": "Формулировка «может закончиться на N дней раньше» честнее, чем «вы потратите всё» — оставляем."}]}, {"id": "FS-29", "sprint": "S2", "epic": "E4", "title": "Ручная сверка остатка в один клик", "assignee": "mukhin", "created": "2026-11-11", "due": "2026-11-12", "done": "2026-11-12", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-12", "who": "mukhin", "text": "Редактирование остатка прямо из карточки, значение уходит в localStorage."}]}, {"id": "FS-30", "sprint": "S2", "epic": "E4", "title": "Ревизия доната: убрать нахлёсты секторов", "assignee": "mukhin", "created": "2026-11-12", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-13", "who": "mukhin", "text": "Разделители 3 px по дуге, сплошная палитра, контрастный центр с цветным бейджем категории. Сборка 1.35 с."}]}, {"id": "FS-31", "sprint": "S2", "epic": "E6", "title": "Спецификация UC-01…UC-10 и FR-01…FR-32", "assignee": "kosobokova", "created": "2026-11-09", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 14, "spent": 16, "comments": [{"date": "2026-11-12", "who": "kosobokova", "text": "10 сценариев, 32 требования, 10 бизнес-правил, 10 NFR. Приоритеты Must/Should/Could — предварительные."}, {"date": "2026-11-13", "who": "kosobokova", "text": "В таблице области MVP отдельно вынесла, что не считаем обязательным: банки, состав корзины, мониторинг всех магазинов."}]}, {"id": "FS-32", "sprint": "S2", "epic": "E7", "title": "Состояния экрана импорта и обратной связи", "assignee": "lyu", "created": "2026-11-10", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 7, "spent": 8, "comments": [{"date": "2026-11-13", "who": "lyu", "text": "Выбор файла, обработка, ошибка формата, завершение. Для дублей — «Такая операция уже есть»."}]}, {"id": "FS-33", "sprint": "S2", "epic": "E7", "title": "UX-требования к мобильной диаграмме", "assignee": "lyu", "created": "2026-11-11", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-11-13", "who": "lyu", "text": "Нужен текстовый эквивалент значений: не только цвет, но и подписи, крупные зоны касания."}]}, {"id": "FS-34", "sprint": "S2", "epic": "E8", "title": "Отчёты за 3 неделю (аналитика, дизайн, разработка)", "assignee": "kosobokova", "created": "2026-11-14", "due": "2026-11-15", "done": "2026-11-16", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-15", "who": "kosobokova", "text": "Собрала три отчёта в один архив, аналитик — спецификация UC/FR."}]}, {"id": "FS-35", "sprint": "S2", "epic": "E3", "title": "Привести импорт и ручной ввод к одному справочнику категорий", "assignee": "simonov", "created": "2026-11-12", "due": "2026-12-04", "done": null, "status": "in_progress", "estimate": 4, "spent": 2, "comments": [{"date": "2026-11-16", "who": "simonov", "text": "В ручном вводе 13 категорий, в импорте 16: «Одежда», «Автомобиль», «Внесение наличных». Свожу к одному списку, миграция старых записей."}, {"date": "2026-11-18", "who": "kosobokova", "text": "Это D-05 из варианта 3 — без единого справочника ломаются фильтры и аналитика."}]}, {"id": "FS-36", "sprint": "S2", "epic": "E1", "title": "Локальный worker pdf.js вместо CDN", "assignee": "simonov", "created": "2026-11-13", "due": "2026-12-05", "done": null, "status": "in_progress", "estimate": 3, "spent": 1.5, "comments": [{"date": "2026-11-18", "who": "simonov", "text": "Сейчас воркер грузится с cdnjs — без интернета импорт не работает. Перевожу на локальный ?url-импорт."}]}, {"id": "FS-37", "sprint": "S3", "epic": "E5", "title": "Полное управление целью: модальное окно", "assignee": "mukhin", "created": "2026-11-16", "due": "2026-11-19", "done": "2026-11-19", "status": "done", "estimate": 9, "spent": 11, "comments": [{"date": "2026-11-18", "who": "mukhin", "text": "Название, целевая сумма, дедлайн-календарь, «уже накоплено» — всё редактируется и сохраняется."}]}, {"id": "FS-38", "sprint": "S3", "epic": "E5", "title": "Библиотека эмодзи-иконок цели", "assignee": "mukhin", "created": "2026-11-17", "due": "2026-11-19", "done": "2026-11-19", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-19", "who": "lyu", "text": "12 иконок достаточно: ноутбук, телефон, поездка, авто, жильё, подушка, учёба, подарок, велосипед, наушники, кольцо, игра."}]}, {"id": "FS-39", "sprint": "S3", "epic": "E5", "title": "Пополнение и снятие средств, обнуление прогресса", "assignee": "mukhin", "created": "2026-11-18", "due": "2026-11-20", "done": "2026-11-20", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-20", "who": "mukhin", "text": "Пресеты +1000/+3000/+5000, произвольная сумма, снятие с ограничением «не ниже нуля», подтверждение обнуления."}]}, {"id": "FS-40", "sprint": "S3", "epic": "E5", "title": "Динамический расчёт темпа вместо захардкоженных 7 500 ₽", "assignee": "mukhin", "created": "2026-11-19", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 4, "spent": 4, "comments": [{"date": "2026-11-21", "who": "mukhin", "text": "Взнос = остаток / месяцы до срока, плюс дневной темп. Срок считается по фактической дате дедлайна."}, {"date": "2026-11-21", "who": "kosobokova", "text": "Формула совпадает с D-04: max(0, (цель − накоплено) / оставшиеся периоды)."}]}, {"id": "FS-41", "sprint": "S3", "epic": "E5", "title": "Синхронизация цели с дашбордом", "assignee": "mukhin", "created": "2026-11-20", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-21", "who": "mukhin", "text": "На главной — процент, взнос и кнопка «Настроить» с переходом в раздел целей."}]}, {"id": "FS-42", "sprint": "S3", "epic": "E5", "title": "Экран достижения цели и постановка новой", "assignee": "mukhin", "created": "2026-11-21", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 4, "spent": 4, "comments": [{"date": "2026-11-22", "who": "mukhin", "text": "Баннер при 100%, кнопка «Поставить новую цель» открывает настройку. Архивирование цели — в бэклог."}]}, {"id": "FS-43", "sprint": "S3", "epic": "E7", "title": "Мобильная компоновка аналитики", "assignee": "lyu", "created": "2026-11-17", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-20", "who": "lyu", "text": "Баланс первым, фильтр периода над аналитикой, категории под диаграммой. Выбор сектора касанием, повторное нажатие снимает выделение."}]}, {"id": "FS-44", "sprint": "S3", "epic": "E7", "title": "Пустые состояния и единообразие компонентов", "assignee": "lyu", "created": "2026-11-19", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 6, "spent": 6, "comments": [{"date": "2026-11-22", "who": "lyu", "text": "Тексты для «нет операций» и «нет расходов за период», CTA загрузки выписки, статус банков «В разработке»."}]}, {"id": "FS-45", "sprint": "S3", "epic": "E8", "title": "Отчёты за 4 неделю", "assignee": "kosobokova", "created": "2026-11-21", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-22", "who": "kosobokova", "text": "Аналитик: качество данных, прозрачность расчётов, мобильная аналитика, обратная связь при импорте."}]}, {"id": "FS-46", "sprint": "S3", "epic": "E6", "title": "Свести правила учёта переводов, возвратов и наличных", "assignee": "kosobokova", "created": "2026-11-18", "due": "2026-11-24", "done": "2026-11-24", "status": "in_progress", "estimate": 6, "spent": 3, "comments": [{"date": "2026-11-24", "who": "kosobokova", "text": "Нужен словарь: что считается расходом, что переводом, как отображаются снятия. Часть уже реализована в парсере."}]}, {"id": "FS-47", "sprint": "S3", "epic": "E4", "title": "График динамики доходов и расходов по месяцам", "assignee": "mukhin", "created": "2026-11-19", "due": "2026-11-27", "done": null, "status": "backlog", "estimate": 8, "spent": 0, "comments": [{"date": "2026-11-22", "who": "mukhin", "text": "По WBS 3.2.2 нужен спаренный бар-чарт по месяцам. Переносим: сначала стабилизация и КТ."}, {"date": "2026-11-24", "who": "simonov", "text": "Согласен, это P2 — на демо хватает доната и KPI."}]}, {"id": "FS-48", "sprint": "S4", "epic": "E3", "title": "Редактирование операции и подтверждение удаления", "assignee": "simonov", "created": "2026-11-23", "due": "2026-11-27", "done": null, "status": "in_progress", "estimate": 6, "spent": 2.5, "comments": [{"date": "2026-11-24", "who": "simonov", "text": "По FR-07/FR-08 в журнале нужны редактирование и диалог подтверждения. Сейчас удаление без подтверждения."}, {"date": "2026-11-26", "who": "kosobokova", "text": "На защите это первый вопрос из ТЗ — лучше закрыть до КТ, если успеваем."}]}, {"id": "FS-49", "sprint": "S4", "epic": "E1", "title": "Защита localStorage от повреждённых данных", "assignee": "simonov", "created": "2026-11-24", "due": "2026-11-27", "done": "2026-11-26", "status": "done", "estimate": 2, "spent": 2, "comments": [{"date": "2026-11-26", "who": "simonov", "text": "JSON.parse в try/catch, при ошибке — чистый старт и уведомление. Раньше битые данные давали белый экран."}]}, {"id": "FS-50", "sprint": "S4", "epic": "E3", "title": "Дата новой операции по умолчанию — сегодняшняя", "assignee": "mukhin", "created": "2026-11-24", "due": "2026-11-26", "done": "2026-11-25", "status": "done", "estimate": 1, "spent": 1, "comments": [{"date": "2026-11-25", "who": "mukhin", "text": "Было захардкожено 01.11.2026, ручные траты уходили в прошлый месяц."}]}, {"id": "FS-51", "sprint": "S4", "epic": "E2", "title": "Импорт CSV/XLSX с сопоставлением колонок", "assignee": "simonov", "created": "2026-11-20", "due": "2026-12-13", "done": null, "status": "backlog", "estimate": 16, "spent": 0, "comments": [{"date": "2026-11-22", "who": "kosobokova", "text": "По FR-09/FR-10 и по аналитике CSV/XLSX — основной канал, PDF — дополнительный. Сейчас реализован только PDF."}, {"date": "2026-11-25", "who": "simonov", "text": "Оценка 16 часов: разбор файла, маппинг колонок, предпросмотр, дубликаты. Переносим на этап 3."}]}, {"id": "FS-52", "sprint": "S4", "epic": "E9", "title": "Собрать пакет артефактов КТ", "assignee": "kosobokova", "created": "2026-11-25", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-26", "who": "kosobokova", "text": "Репозиторий, доска, макеты, рабочий продукт, отчёты по неделям — свести в один список со ссылками."}]}, {"id": "FS-53", "sprint": "S4", "epic": "E9", "title": "Макеты в Figma: 7 фреймов и дизайн-система", "assignee": "lyu", "created": "2026-11-23", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 14, "spent": 15, "comments": [{"date": "2026-11-26", "who": "lyu", "text": "Десктоп: дашборд, импорт, журнал, копилка. Мобильный дашборд, четыре состояния импорта, дизайн-система и токены."}, {"date": "2026-11-27", "who": "simonov", "text": "Сверил фреймы с реализацией: палитра, отступы и размеры карточек совпадают, переносить можно без пересборки."}]}, {"id": "FS-54", "sprint": "S4", "epic": "E9", "title": "Презентация контрольной точки и тайминг видео", "assignee": "lyu", "created": "2026-11-25", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-26", "who": "lyu", "text": "Структура: проблема → решение → демо → результаты → план. 5 минут общая часть + 1 минута на участника."}]}, {"id": "FS-55", "sprint": "S4", "epic": "E9", "title": "Проверка ссылок в режиме инкогнито", "assignee": "mukhin", "created": "2026-11-27", "due": "2026-11-27", "done": null, "status": "review", "estimate": 1, "spent": 0.5, "comments": [{"date": "2026-11-27", "who": "mukhin", "text": "Репозиторий приватный — в инкогнито не откроется. Нужно решить: открыть доступ на время проверки или приложить публичную копию."}]}, {"id": "FS-56", "sprint": "S4", "epic": "E1", "title": "PWA-манифест и офлайн-режим", "assignee": "simonov", "created": "2026-11-23", "due": "2026-12-13", "done": null, "status": "backlog", "estimate": 6, "spent": 0, "comments": [{"date": "2026-11-25", "who": "simonov", "text": "В README и плане обещан PWA, в коде манифеста нет. Переносим на этап 3 вместе с бэкендом."}]}, {"id": "FS-57", "sprint": "S4", "epic": "E1", "title": "Бэкенд на Express + SQLite и авторизация", "assignee": "simonov", "created": "2026-11-23", "due": "2027-01-31", "done": null, "status": "backlog", "estimate": 40, "spent": 0, "comments": [{"date": "2026-11-24", "who": "simonov", "text": "JWT, bcrypt, Prisma. По ТЗ D-01 до публичного релиза допустим учебный режим с явной маркировкой."}]}, {"id": "FS-58", "sprint": "S4", "epic": "E9", "title": "Видеопрезентация и запись вклада участников", "assignee": "kosobokova", "created": "2026-11-26", "due": "2026-11-28", "done": null, "status": "in_progress", "estimate": 3, "spent": 1, "comments": [{"date": "2026-11-27", "who": "kosobokova", "text": "Каждый участник с камерой, говорит о своей части. Общая часть — 5 минут, по минуте на участника."}]}, {"id": "FS-61", "sprint": "S0", "epic": "E8", "title": "Техническая концепция: SPA, стек, API, безопасность", "assignee": "kosobokova", "created": "2026-10-30", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-01", "who": "kosobokova", "text": "Модули, сущности, REST, NFR, риски. Отдельно зафиксировано: TypeScript и бэкенд — предмет согласования, а не факт."}]}, {"id": "FS-62", "sprint": "S0", "epic": "E8", "title": "Отчёт о разработке за 1 неделю", "assignee": "simonov", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "Парсер, зеркальные переводы, дедупликация, дашборд, мультибанковский селектор — что сделано и в каком состоянии."}]}, {"id": "FS-59", "sprint": "S-1", "epic": "E6", "title": "Функциональная декомпозиция (WBS) и ER-модель", "assignee": "kosobokova", "created": "2026-10-19", "due": "2026-10-23", "done": "2026-10-23", "status": "done", "estimate": 10, "spent": 11, "comments": [{"date": "2026-10-23", "who": "kosobokova", "text": "Пять разделов: доступ, операции, аналитика, цели, категории. ER: User, Category, Transaction, Goal. Перенесла из журнала проекта."}, {"date": "2026-10-23", "who": "simonov", "text": "По ER-модели сразу видно, чего не хватает: счёт как сущность и бюджеты."}]}, {"id": "FS-60", "sprint": "S-1", "epic": "E6", "title": "Согласовать план этапа 2 и приоритеты P0/P1/P2", "assignee": "kosobokova", "created": "2026-10-24", "due": "2026-10-25", "done": "2026-10-25", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-10-25", "who": "kosobokova", "text": "Пять недель, критерии завершения, правило «не добавляем крупные функции без замены задач». Перенесла из журнала проекта."}]}]};
+const SEED = {"version": 2, "project": "ФинСмарт", "subtitle": "Умный помощник для учёта личных финансов", "period": {"start": "2026-10-19", "end": "2026-11-29"}, "people": {"zyuban": {"name": "Зюбан Дмитрий Андреевич", "short": "Зюбан Д.А.", "role": "Тимлид", "initials": "ЗД", "color": "#0e7490", "focus": "Требования и проектирование: WBS, три варианта ТЗ, визуализации, план этапов; координация команды", "gender": "m"}, "simonov": {"name": "Симонов Александр Михайлович", "short": "Симонов А.М.", "role": "Разработчик", "initials": "СА", "color": "#2563eb", "focus": "Архитектура клиента, парсер банковских выписок, логика учёта, сборка и репозиторий", "gender": "m"}, "mukhin": {"name": "Мухин Илья Евгеньевич", "short": "Мухин И.Е.", "role": "Разработчик", "initials": "МИ", "color": "#7c3aed", "focus": "Дашборд и визуализация, копилка, локальный сервер и адаптивность", "gender": "m"}, "kosobokova": {"name": "Кособокова Екатерина Дмитриевна", "short": "Кособокова Е.Д.", "role": "Аналитик", "initials": "КЕ", "color": "#0f766e", "focus": "Анализ аналогов, требования, три варианта ТЗ, отчётность по неделям", "gender": "f"}, "lyu": {"name": "Лыу Ань Тхы", "short": "Лыу А.Т.", "role": "Дизайнер", "initials": "ЛА", "color": "#b45309", "focus": "Эскизы интерфейса, UI/UX-состояния, мобильная аналитика, макеты и дизайн-система", "gender": "f"}}, "epics": {"E1": {"title": "E1 · Инфраструктура", "color": "#475569"}, "E2": {"title": "E2 · Импорт выписок", "color": "#0369a1"}, "E3": {"title": "E3 · Учёт операций", "color": "#1d4ed8"}, "E4": {"title": "E4 · Аналитика и дашборд", "color": "#7c3aed"}, "E5": {"title": "E5 · Копилка (цели)", "color": "#047857"}, "E6": {"title": "E6 · Требования и аналитика", "color": "#0f766e"}, "E7": {"title": "E7 · Дизайн и UX", "color": "#b45309"}, "E8": {"title": "E8 · Отчётность", "color": "#9a3412"}, "E9": {"title": "E9 · Подготовка КТ", "color": "#be123c"}}, "sprints": {"S-1": {"title": "Этап 1 · 05.10–25.10", "goal": "Аналитика рынка, декомпозиция, эскиз интерфейса"}, "S0": {"title": "Спринт 0 · 26.10–01.11", "goal": "Каркас, фиксация объёма, парсер выписок"}, "S1": {"title": "Спринт 1 · 02.11–08.11", "goal": "ТЗ, диаграмма расходов, стабилизация дашборда"}, "S2": {"title": "Спринт 2 · 09.11–15.11", "goal": "Умный радар, требования UC/FR, состояния импорта"}, "S3": {"title": "Спринт 3 · 16.11–22.11", "goal": "Копилка, мобильная аналитика, сверка поведения"}, "S4": {"title": "Спринт 4 · 23.11–29.11", "goal": "Релиз-кандидат и контрольная точка"}}, "columns": [{"id": "backlog", "title": "Бэклог"}, {"id": "in_progress", "title": "В работе"}, {"id": "review", "title": "На проверке"}, {"id": "done", "title": "Готово"}], "cards": [{"id": "FS-1", "sprint": "S0", "epic": "E1", "title": "Инициализировать репозиторий и правила работы", "assignee": "simonov", "created": "2026-10-26", "due": "2026-10-27", "done": "2026-10-27", "status": "done", "estimate": 2, "spent": 2.5, "comments": [{"date": "2026-10-26", "who": "simonov", "text": "Создал репозиторий fexonchik/finsmart, ветка main. Коммиты на русском, Conventional Commits."}, {"date": "2026-10-27", "who": "kosobokova", "text": "Зафиксировала в PROJECT_MEMORY правило: сначала обсуждаем вариант, потом код."}]}, {"id": "FS-2", "sprint": "S0", "epic": "E1", "title": "Выбрать стек и структуру проекта", "assignee": "simonov", "created": "2026-10-26", "due": "2026-10-28", "done": "2026-10-28", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-10-27", "who": "simonov", "text": "React 19 + Vite + Tailwind 3 + Lucide. Бэкенд откладываем: сначала сквозной клиентский сценарий."}]}, {"id": "FS-3", "sprint": "S0", "epic": "E6", "title": "Зафиксировать P0/P1/P2 и критерии приёмки", "assignee": "zyuban", "created": "2026-10-26", "due": "2026-10-29", "done": "2026-10-29", "status": "done", "estimate": 4, "spent": 4.5, "comments": [{"date": "2026-10-28", "who": "zyuban", "text": "P0 — операции, категории, журнал, дашборд. P1 — цели и импорт CSV/XLSX. P2 — рекомендации и графики."}]}, {"id": "FS-4", "sprint": "S0", "epic": "E1", "title": "Подключить Tailwind, шрифты и базовый layout", "assignee": "mukhin", "created": "2026-10-27", "due": "2026-10-29", "done": "2026-10-29", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-10-29", "who": "mukhin", "text": "Боковая навигация и сетка карточек готовы, проверил на 1280 и 1920."}]}, {"id": "FS-5", "sprint": "S-1", "epic": "E7", "title": "Собрать эскиз интерфейса по фото-референсам", "assignee": "lyu", "created": "2026-10-21", "due": "2026-10-25", "done": "2026-10-25", "status": "done", "estimate": 10, "spent": 12, "comments": [{"date": "2026-10-24", "who": "lyu", "text": "9 состояний: обзор, журнал, цели, категории, модалка новой цели, вход. Собрала в HTML-эскиз."}, {"date": "2026-10-25", "who": "simonov", "text": "Эскиз читается, беру структуру карточек KPI за основу вёрстки."}]}, {"id": "FS-6", "sprint": "S0", "epic": "E2", "title": "Написать координатный парсер PDF Сбера", "assignee": "simonov", "created": "2026-10-28", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 14, "spent": 18, "comments": [{"date": "2026-10-30", "who": "simonov", "text": "pdfjs-dist: собираю строки по X/Y. Дата/время X<110, категория 130–355, сумма 355–480, остаток X>=480."}, {"date": "2026-11-01", "who": "simonov", "text": "Отсек блоки ЭЦП — номер сертификата больше не превращается в операцию на 40 601 ₽."}]}, {"id": "FS-7", "sprint": "S0", "epic": "E2", "title": "Синхронизировать категории со Сбером", "assignee": "simonov", "created": "2026-10-30", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "16 категорий 1:1 с приложением банка: переводы, супермаркеты, кафе, подписки, аптеки, питомцы, ЖКХ, транспорт, авто, одежда."}]}, {"id": "FS-8", "sprint": "S0", "epic": "E2", "title": "Зеркальное гашение переводов между своими картами", "assignee": "simonov", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 6, "spent": 7.5, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "Матчинг по сумме, дате и времени ±10 минут. Внесение наличных через банкомат исключено из гашения."}, {"date": "2026-11-01", "who": "mukhin", "text": "Проверил на выписке с арендой 46 000 ₽ — внешний перевод остаётся в расходах, как и должно."}]}, {"id": "FS-9", "sprint": "S0", "epic": "E2", "title": "Парсинг официального остатка по двум картам", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "10 168.27 + 930.28 = 11 098.55 ₽ — сходится с выпиской до копейки."}]}, {"id": "FS-10", "sprint": "S0", "epic": "E2", "title": "Дедупликация повторных выписок", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-02", "who": "simonov", "text": "Ключ: дата + сумма + тип + сигнатура описания. Дубликаты помечаю бейджем и снимаю галочку импорта."}, {"date": "2026-11-02", "who": "kosobokova", "text": "По ТЗ это отдельное правило BR-04 — поведение совпадает."}]}, {"id": "FS-11", "sprint": "S0", "epic": "E3", "title": "Сверстать журнал операций и быстрый ввод", "assignee": "mukhin", "created": "2026-10-29", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 9, "spent": 10, "comments": [{"date": "2026-11-01", "who": "mukhin", "text": "Список с типом, категорией, датой, источником, поиском и фильтром по типу. Удаление пока без подтверждения."}]}, {"id": "FS-12", "sprint": "S0", "epic": "E4", "title": "Собрать дашборд: KPI, структура трат, динамический период", "assignee": "mukhin", "created": "2026-10-31", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 12, "spent": 14, "comments": [{"date": "2026-11-02", "who": "mukhin", "text": "Месяцы строю из дат транзакций, а не из хардкода. Скрытие категорий < 3% и аккордеон."}]}, {"id": "FS-13", "sprint": "S0", "epic": "E3", "title": "Убрать демо-данные и подключить localStorage", "assignee": "simonov", "created": "2026-11-01", "due": "2026-11-02", "done": "2026-11-02", "status": "done", "estimate": 2, "spent": 3, "comments": [{"date": "2026-11-02", "who": "simonov", "text": "Чистый старт: finsmart_tx, finsmart_goal, finsmart_balance. Кнопка полного сброса."}]}, {"id": "FS-14", "sprint": "S0", "epic": "E7", "title": "Отчёт дизайнера за неделю 1 (6 экранов)", "assignee": "lyu", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3.5, "comments": [{"date": "2026-11-01", "who": "lyu", "text": "Титул + 6 скриншотов текущего интерфейса, текстовой части почти нет — усилю в следующих неделях."}]}, {"id": "FS-15", "sprint": "S-1", "epic": "E8", "title": "Отчёт аналитика за 1 этап: рынок и реализуемость", "assignee": "kosobokova", "created": "2026-10-20", "due": "2026-10-24", "done": "2026-10-24", "status": "done", "estimate": 16, "spent": 18, "comments": [{"date": "2026-10-24", "who": "kosobokova", "text": "5 аналогов, границы MVP, формула полной стоимости, риски 152-ФЗ. Отдельно — запрет на психологические ярлыки."}]}, {"id": "FS-16", "sprint": "S1", "epic": "E6", "title": "Собрать 5 основных и 3 дополнительных референса", "assignee": "kosobokova", "created": "2026-11-04", "due": "2026-11-06", "done": "2026-11-06", "status": "done", "estimate": 10, "spent": 11, "comments": [{"date": "2026-11-05", "who": "kosobokova", "text": "Дзен-мани, CoinKeeper, Rocket Money, Едадил, YNAB + Monobank, Keepa, Duolingo. По каждому: что берём и что не берём."}]}, {"id": "FS-17", "sprint": "S1", "epic": "E4", "title": "Интерактивный SVG-донат структуры расходов", "assignee": "mukhin", "created": "2026-11-05", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 10, "spent": 13, "comments": [{"date": "2026-11-07", "who": "mukhin", "text": "Сектора на stroke-dasharray, без библиотек. Наведение на сектор подсвечивает строку списка и наоборот."}, {"date": "2026-11-08", "who": "lyu", "text": "Проверила палитру: цвет на диаграмме и в прогресс-баре совпадает, дальтоникам помогает подпись с процентом."}]}, {"id": "FS-18", "sprint": "S1", "epic": "E1", "title": "Починить доступность dev-сервера на Windows", "assignee": "mukhin", "created": "2026-11-06", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 1, "spent": 2, "comments": [{"date": "2026-11-07", "who": "mukhin", "text": "Vite слушал только IPv6 (::1), браузер по IPv4 получал ERR_CONNECTION_REFUSED. В vite.config.js добавил server.host = true."}]}, {"id": "FS-19", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 1 — инженерный (по WBS разработчика)", "assignee": "zyuban", "created": "2026-11-06", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 12, "spent": 14, "comments": [{"date": "2026-11-07", "who": "zyuban", "text": "86 требований по 5 разделам, статусы ✅/🟡/🔴, ER-модель, 7 групп API, 12 дефектов с привязкой к файлам."}]}, {"id": "FS-20", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 2 — продуктовый (сегменты и JTBD)", "assignee": "zyuban", "created": "2026-11-07", "due": "2026-11-07", "done": "2026-11-07", "status": "done", "estimate": 10, "spent": 12, "comments": [{"date": "2026-11-07", "who": "zyuban", "text": "5 сегментов, 14 модулей, 72 истории, 12 anti-requirements, метрики с порогами как гипотезы."}]}, {"id": "FS-21", "sprint": "S1", "epic": "E6", "title": "ТЗ, вариант 3 — консолидированный", "assignee": "zyuban", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 11, "spent": 13, "comments": [{"date": "2026-11-07", "who": "zyuban", "text": "4 контура: Сейчас / Деньги / Планы / Экономия. Реестр решений D-01…D-14, подтверждённая экономия, индекс полноты данных."}, {"date": "2026-11-08", "who": "simonov", "text": "Из D-07 беру разделение «остаток на дату выписки» и «расчётный баланс» — это объясняет текущее поведение дашборда."}]}, {"id": "FS-22", "sprint": "S1", "epic": "E6", "title": "Сравнение трёх вариантов ТЗ и рекомендация", "assignee": "zyuban", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 4, "spent": 4.5, "comments": [{"date": "2026-11-08", "who": "zyuban", "text": "Комплект использовать вместе: вариант 3 — целевой, вариант 1 — рабочий на неделю, вариант 2 — объяснительный для защиты."}]}, {"id": "FS-23", "sprint": "S1", "epic": "E6", "title": "Три HTML-визуализации ТЗ", "assignee": "zyuban", "created": "2026-11-07", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-08", "who": "zyuban", "text": "Каждый файл автономен: inline CSS, без CDN, работает офлайн по двойному клику, есть перекрёстная навигация."}]}, {"id": "FS-24", "sprint": "S1", "epic": "E8", "title": "Отчёт аналитика за 2 неделю", "assignee": "kosobokova", "created": "2026-11-08", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-11-08", "who": "kosobokova", "text": "4 страницы: что дал разбор референсов, сравнение вариантов, открытые D-02 и D-03, план на неделю 3."}]}, {"id": "FS-25", "sprint": "S1", "epic": "E8", "title": "Отчёт разработки за 2 неделю", "assignee": "mukhin", "created": "2026-11-08", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-08", "who": "mukhin", "text": "Донат, фикс Vite, состояние продукта и план следующего спринта."}]}, {"id": "FS-26", "sprint": "S1", "epic": "E7", "title": "Дизайн-разбор дашборда и правил фильтрации", "assignee": "lyu", "created": "2026-11-06", "due": "2026-11-08", "done": "2026-11-08", "status": "done", "estimate": 6, "spent": 6, "comments": [{"date": "2026-11-08", "who": "lyu", "text": "Зафиксировала: сумму и процент показывать рядом с названием, период выводить явно, продумать выбор сектора касанием."}]}, {"id": "FS-27", "sprint": "S2", "epic": "E4", "title": "Умный радар: безопасный дневной бюджет", "assignee": "mukhin", "created": "2026-11-09", "due": "2026-11-11", "done": "2026-11-11", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-10", "who": "mukhin", "text": "Остаток по картам / дни до конца месяца. Зоны «безопасно» и «высокий темп», кнопка сверки баланса."}]}, {"id": "FS-28", "sprint": "S2", "epic": "E4", "title": "Индикатор «Запас хода баланса» (Runway)", "assignee": "mukhin", "created": "2026-11-10", "due": "2026-11-12", "done": "2026-11-12", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-11", "who": "mukhin", "text": "Баланс / средний дневной расход. Если денег хватает меньше чем до конца месяца — предупреждение."}, {"date": "2026-11-12", "who": "kosobokova", "text": "Формулировка «может закончиться на N дней раньше» честнее, чем «вы потратите всё» — оставляем."}]}, {"id": "FS-29", "sprint": "S2", "epic": "E4", "title": "Ручная сверка остатка в один клик", "assignee": "mukhin", "created": "2026-11-11", "due": "2026-11-12", "done": "2026-11-12", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-12", "who": "mukhin", "text": "Редактирование остатка прямо из карточки, значение уходит в localStorage."}]}, {"id": "FS-30", "sprint": "S2", "epic": "E4", "title": "Ревизия доната: убрать нахлёсты секторов", "assignee": "mukhin", "created": "2026-11-12", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 4, "spent": 5, "comments": [{"date": "2026-11-13", "who": "mukhin", "text": "Разделители 3 px по дуге, сплошная палитра, контрастный центр с цветным бейджем категории. Сборка 1.35 с."}]}, {"id": "FS-31", "sprint": "S2", "epic": "E6", "title": "Спецификация UC-01…UC-10 и FR-01…FR-32", "assignee": "kosobokova", "created": "2026-11-09", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 14, "spent": 16, "comments": [{"date": "2026-11-12", "who": "kosobokova", "text": "10 сценариев, 32 требования, 10 бизнес-правил, 10 NFR. Приоритеты Must/Should/Could — предварительные."}, {"date": "2026-11-13", "who": "kosobokova", "text": "В таблице области MVP отдельно вынесла, что не считаем обязательным: банки, состав корзины, мониторинг всех магазинов."}]}, {"id": "FS-32", "sprint": "S2", "epic": "E7", "title": "Состояния экрана импорта и обратной связи", "assignee": "lyu", "created": "2026-11-10", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 7, "spent": 8, "comments": [{"date": "2026-11-13", "who": "lyu", "text": "Выбор файла, обработка, ошибка формата, завершение. Для дублей — «Такая операция уже есть»."}]}, {"id": "FS-33", "sprint": "S2", "epic": "E7", "title": "UX-требования к мобильной диаграмме", "assignee": "lyu", "created": "2026-11-11", "due": "2026-11-13", "done": "2026-11-13", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-11-13", "who": "lyu", "text": "Нужен текстовый эквивалент значений: не только цвет, но и подписи, крупные зоны касания."}]}, {"id": "FS-34", "sprint": "S2", "epic": "E8", "title": "Отчёты за 3 неделю (аналитика, дизайн, разработка)", "assignee": "kosobokova", "created": "2026-11-14", "due": "2026-11-15", "done": "2026-11-16", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-15", "who": "kosobokova", "text": "Собрала три отчёта в один архив, аналитик — спецификация UC/FR."}]}, {"id": "FS-35", "sprint": "S2", "epic": "E3", "title": "Привести импорт и ручной ввод к одному справочнику категорий", "assignee": "simonov", "created": "2026-11-12", "due": "2026-12-04", "done": null, "status": "in_progress", "estimate": 4, "spent": 2, "comments": [{"date": "2026-11-16", "who": "simonov", "text": "В ручном вводе 13 категорий, в импорте 16: «Одежда», «Автомобиль», «Внесение наличных». Свожу к одному списку, миграция старых записей."}, {"date": "2026-11-18", "who": "kosobokova", "text": "Это D-05 из варианта 3 — без единого справочника ломаются фильтры и аналитика."}]}, {"id": "FS-36", "sprint": "S2", "epic": "E1", "title": "Локальный worker pdf.js вместо CDN", "assignee": "simonov", "created": "2026-11-13", "due": "2026-12-05", "done": null, "status": "in_progress", "estimate": 3, "spent": 1.5, "comments": [{"date": "2026-11-18", "who": "simonov", "text": "Сейчас воркер грузится с cdnjs — без интернета импорт не работает. Перевожу на локальный ?url-импорт."}]}, {"id": "FS-37", "sprint": "S3", "epic": "E5", "title": "Полное управление целью: модальное окно", "assignee": "mukhin", "created": "2026-11-16", "due": "2026-11-19", "done": "2026-11-19", "status": "done", "estimate": 9, "spent": 11, "comments": [{"date": "2026-11-18", "who": "mukhin", "text": "Название, целевая сумма, дедлайн-календарь, «уже накоплено» — всё редактируется и сохраняется."}]}, {"id": "FS-38", "sprint": "S3", "epic": "E5", "title": "Библиотека эмодзи-иконок цели", "assignee": "mukhin", "created": "2026-11-17", "due": "2026-11-19", "done": "2026-11-19", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-19", "who": "lyu", "text": "12 иконок достаточно: ноутбук, телефон, поездка, авто, жильё, подушка, учёба, подарок, велосипед, наушники, кольцо, игра."}]}, {"id": "FS-39", "sprint": "S3", "epic": "E5", "title": "Пополнение и снятие средств, обнуление прогресса", "assignee": "mukhin", "created": "2026-11-18", "due": "2026-11-20", "done": "2026-11-20", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-20", "who": "mukhin", "text": "Пресеты +1000/+3000/+5000, произвольная сумма, снятие с ограничением «не ниже нуля», подтверждение обнуления."}]}, {"id": "FS-40", "sprint": "S3", "epic": "E5", "title": "Динамический расчёт темпа вместо захардкоженных 7 500 ₽", "assignee": "mukhin", "created": "2026-11-19", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 4, "spent": 4, "comments": [{"date": "2026-11-21", "who": "mukhin", "text": "Взнос = остаток / месяцы до срока, плюс дневной темп. Срок считается по фактической дате дедлайна."}, {"date": "2026-11-21", "who": "kosobokova", "text": "Формула совпадает с D-04: max(0, (цель − накоплено) / оставшиеся периоды)."}]}, {"id": "FS-41", "sprint": "S3", "epic": "E5", "title": "Синхронизация цели с дашбордом", "assignee": "mukhin", "created": "2026-11-20", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-21", "who": "mukhin", "text": "На главной — процент, взнос и кнопка «Настроить» с переходом в раздел целей."}]}, {"id": "FS-42", "sprint": "S3", "epic": "E5", "title": "Экран достижения цели и постановка новой", "assignee": "mukhin", "created": "2026-11-21", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 4, "spent": 4, "comments": [{"date": "2026-11-22", "who": "mukhin", "text": "Баннер при 100%, кнопка «Поставить новую цель» открывает настройку. Архивирование цели — в бэклог."}]}, {"id": "FS-43", "sprint": "S3", "epic": "E7", "title": "Мобильная компоновка аналитики", "assignee": "lyu", "created": "2026-11-17", "due": "2026-11-21", "done": "2026-11-21", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-20", "who": "lyu", "text": "Баланс первым, фильтр периода над аналитикой, категории под диаграммой. Выбор сектора касанием, повторное нажатие снимает выделение."}]}, {"id": "FS-44", "sprint": "S3", "epic": "E7", "title": "Пустые состояния и единообразие компонентов", "assignee": "lyu", "created": "2026-11-19", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 6, "spent": 6, "comments": [{"date": "2026-11-22", "who": "lyu", "text": "Тексты для «нет операций» и «нет расходов за период», CTA загрузки выписки, статус банков «В разработке»."}]}, {"id": "FS-45", "sprint": "S3", "epic": "E8", "title": "Отчёты за 4 неделю", "assignee": "kosobokova", "created": "2026-11-21", "due": "2026-11-22", "done": "2026-11-22", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-22", "who": "kosobokova", "text": "Аналитик: качество данных, прозрачность расчётов, мобильная аналитика, обратная связь при импорте."}]}, {"id": "FS-46", "sprint": "S3", "epic": "E6", "title": "Свести правила учёта переводов, возвратов и наличных", "assignee": "kosobokova", "created": "2026-11-18", "due": "2026-11-24", "done": "2026-11-24", "status": "in_progress", "estimate": 6, "spent": 3, "comments": [{"date": "2026-11-24", "who": "kosobokova", "text": "Нужен словарь: что считается расходом, что переводом, как отображаются снятия. Часть уже реализована в парсере."}]}, {"id": "FS-47", "sprint": "S3", "epic": "E4", "title": "График динамики доходов и расходов по месяцам", "assignee": "mukhin", "created": "2026-11-19", "due": "2026-11-27", "done": null, "status": "backlog", "estimate": 8, "spent": 0, "comments": [{"date": "2026-11-22", "who": "mukhin", "text": "По WBS 3.2.2 нужен спаренный бар-чарт по месяцам. Переносим: сначала стабилизация и КТ."}, {"date": "2026-11-24", "who": "simonov", "text": "Согласен, это P2 — на демо хватает доната и KPI."}]}, {"id": "FS-48", "sprint": "S4", "epic": "E3", "title": "Редактирование операции и подтверждение удаления", "assignee": "simonov", "created": "2026-11-23", "due": "2026-11-27", "done": null, "status": "in_progress", "estimate": 6, "spent": 2.5, "comments": [{"date": "2026-11-24", "who": "simonov", "text": "По FR-07/FR-08 в журнале нужны редактирование и диалог подтверждения. Сейчас удаление без подтверждения."}, {"date": "2026-11-26", "who": "kosobokova", "text": "На защите это первый вопрос из ТЗ — лучше закрыть до КТ, если успеваем."}]}, {"id": "FS-49", "sprint": "S4", "epic": "E1", "title": "Защита localStorage от повреждённых данных", "assignee": "simonov", "created": "2026-11-24", "due": "2026-11-27", "done": "2026-11-26", "status": "done", "estimate": 2, "spent": 2, "comments": [{"date": "2026-11-26", "who": "simonov", "text": "JSON.parse в try/catch, при ошибке — чистый старт и уведомление. Раньше битые данные давали белый экран."}]}, {"id": "FS-50", "sprint": "S4", "epic": "E3", "title": "Дата новой операции по умолчанию — сегодняшняя", "assignee": "mukhin", "created": "2026-11-24", "due": "2026-11-26", "done": "2026-11-25", "status": "done", "estimate": 1, "spent": 1, "comments": [{"date": "2026-11-25", "who": "mukhin", "text": "Было захардкожено 01.11.2026, ручные траты уходили в прошлый месяц."}]}, {"id": "FS-51", "sprint": "S4", "epic": "E2", "title": "Импорт CSV/XLSX с сопоставлением колонок", "assignee": "simonov", "created": "2026-11-20", "due": "2026-12-13", "done": null, "status": "backlog", "estimate": 16, "spent": 0, "comments": [{"date": "2026-11-22", "who": "kosobokova", "text": "По FR-09/FR-10 и по аналитике CSV/XLSX — основной канал, PDF — дополнительный. Сейчас реализован только PDF."}, {"date": "2026-11-25", "who": "simonov", "text": "Оценка 16 часов: разбор файла, маппинг колонок, предпросмотр, дубликаты. Переносим на этап 3."}]}, {"id": "FS-52", "sprint": "S4", "epic": "E9", "title": "Собрать пакет артефактов КТ", "assignee": "kosobokova", "created": "2026-11-25", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 5, "spent": 6, "comments": [{"date": "2026-11-26", "who": "kosobokova", "text": "Репозиторий, доска, макеты, рабочий продукт, отчёты по неделям — свести в один список со ссылками."}]}, {"id": "FS-53", "sprint": "S4", "epic": "E9", "title": "Макеты в Figma: 13 фреймов и дизайн-система", "assignee": "lyu", "created": "2026-11-23", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 14, "spent": 15, "comments": [{"date": "2026-11-26", "who": "lyu", "text": "Десктоп: дашборд, импорт, журнал, копилка. Мобильный дашборд, четыре состояния импорта, дизайн-система и токены. Плюс шесть экранов из отчёта 1 недели как референс «как было»."}, {"date": "2026-11-27", "who": "simonov", "text": "Сверил фреймы с реализацией: палитра, отступы и размеры карточек совпадают, переносить можно без пересборки."}]}, {"id": "FS-54", "sprint": "S4", "epic": "E9", "title": "Презентация контрольной точки и тайминг видео", "assignee": "lyu", "created": "2026-11-25", "due": "2026-11-27", "done": "2026-11-27", "status": "done", "estimate": 6, "spent": 7, "comments": [{"date": "2026-11-26", "who": "lyu", "text": "Структура: проблема → решение → демо → результаты → план. 5 минут общая часть + 1 минута на участника."}]}, {"id": "FS-55", "sprint": "S4", "epic": "E9", "title": "Финальная проверка сборки и ссылок", "assignee": "mukhin", "created": "2026-11-27", "due": "2026-11-27", "done": null, "status": "review", "estimate": 1, "spent": 0.5, "comments": [{"date": "2026-11-27", "who": "mukhin", "text": "Прогнал сборку: доска и демо открываются, ссылки на материалы на месте. Осталось проверить на другом устройстве."}]}, {"id": "FS-56", "sprint": "S4", "epic": "E1", "title": "PWA-манифест и офлайн-режим", "assignee": "simonov", "created": "2026-11-23", "due": "2026-12-13", "done": null, "status": "backlog", "estimate": 6, "spent": 0, "comments": [{"date": "2026-11-25", "who": "simonov", "text": "В README и плане обещан PWA, в коде манифеста нет. Переносим на этап 3 вместе с бэкендом."}]}, {"id": "FS-57", "sprint": "S4", "epic": "E1", "title": "Бэкенд на Express + SQLite и авторизация", "assignee": "simonov", "created": "2026-11-23", "due": "2027-01-31", "done": null, "status": "backlog", "estimate": 40, "spent": 0, "comments": [{"date": "2026-11-24", "who": "simonov", "text": "JWT, bcrypt, Prisma. По ТЗ D-01 перед запуском вне учебного проекта нужен режим с реальной авторизацией."}]}, {"id": "FS-58", "sprint": "S4", "epic": "E9", "title": "Видеопрезентация и запись вклада участников", "assignee": "kosobokova", "created": "2026-11-26", "due": "2026-11-28", "done": null, "status": "in_progress", "estimate": 3, "spent": 1, "comments": [{"date": "2026-11-27", "who": "kosobokova", "text": "Каждый участник с камерой, говорит о своей части. Общая часть — 5 минут, по минуте на участника."}]}, {"id": "FS-61", "sprint": "S0", "epic": "E8", "title": "Техническая концепция: SPA, стек, API, безопасность", "assignee": "kosobokova", "created": "2026-10-30", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 8, "spent": 9, "comments": [{"date": "2026-11-01", "who": "kosobokova", "text": "Модули, сущности, REST, NFR, риски. Отдельно зафиксировано: TypeScript и бэкенд — предмет согласования, а не факт."}]}, {"id": "FS-62", "sprint": "S0", "epic": "E8", "title": "Отчёт о разработке за 1 неделю", "assignee": "simonov", "created": "2026-10-31", "due": "2026-11-01", "done": "2026-11-01", "status": "done", "estimate": 3, "spent": 3, "comments": [{"date": "2026-11-01", "who": "simonov", "text": "Парсер, зеркальные переводы, дедупликация, дашборд, мультибанковский селектор — что сделано и в каком состоянии."}]}, {"id": "FS-59", "sprint": "S-1", "epic": "E6", "title": "Функциональная декомпозиция (WBS) и ER-модель", "assignee": "zyuban", "created": "2026-10-19", "due": "2026-10-23", "done": "2026-10-23", "status": "done", "estimate": 10, "spent": 11, "comments": [{"date": "2026-10-23", "who": "zyuban", "text": "Пять разделов: аутентификация, операции, аналитика, цели, категории. ER: User, Category, Transaction, Goal. Перенесла из журнала проекта."}, {"date": "2026-10-23", "who": "simonov", "text": "По ER-модели сразу видно, чего не хватает: счёт как сущность и бюджеты."}]}, {"id": "FS-60", "sprint": "S-1", "epic": "E6", "title": "Согласовать план этапа 2 и приоритеты P0/P1/P2", "assignee": "zyuban", "created": "2026-10-24", "due": "2026-10-25", "done": "2026-10-25", "status": "done", "estimate": 5, "spent": 5, "comments": [{"date": "2026-10-25", "who": "zyuban", "text": "Пять недель, критерии завершения, правило «не добавляем крупные функции без замены задач». Перенесла из журнала проекта."}]}], "history": [{"id": "h-0267", "ts": "2026-11-27T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-52", "text": "закрыла задачу"}, {"id": "h-0273", "ts": "2026-11-27T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-53", "text": "закрыла задачу"}, {"id": "h-0278", "ts": "2026-11-27T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-54", "text": "закрыла задачу"}, {"id": "h-0282", "ts": "2026-11-27T16:10:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-55", "text": "перевёл в «На проверке»"}, {"id": "h-0272", "ts": "2026-11-27T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-53", "text": "Сверил фреймы с реализацией: палитра, отступы и размеры карточек совпадают, переносить можно без пересборки."}, {"id": "h-0283", "ts": "2026-11-27T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-55", "text": "Прогнал сборку: доска и демо открываются, ссылки на материалы на месте. Осталось проверить на другом устройстве."}, {"id": "h-0293", "ts": "2026-11-27T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-58", "text": "Каждый участник с камерой, говорит о своей части. Общая часть — 5 минут, по минуте на участника."}, {"id": "h-0265", "ts": "2026-11-27T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-52", "text": "перевела в «В работе»"}, {"id": "h-0276", "ts": "2026-11-27T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-54", "text": "перевела в «В работе»"}, {"id": "h-0281", "ts": "2026-11-27T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-55", "text": "перевёл в «В работе»"}, {"id": "h-0292", "ts": "2026-11-27T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-58", "text": "перевела в «В работе»"}, {"id": "h-0280", "ts": "2026-11-27T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-55", "text": "назначил исполнителем"}, {"id": "h-0279", "ts": "2026-11-27T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-55", "text": "создал задачу"}, {"id": "h-0253", "ts": "2026-11-26T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-49", "text": "закрыл задачу"}, {"id": "h-0248", "ts": "2026-11-26T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-48", "text": "На защите это первый вопрос из ТЗ — лучше закрыть до КТ, если успеваем."}, {"id": "h-0252", "ts": "2026-11-26T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-49", "text": "JSON.parse в try/catch, при ошибке — чистый старт и уведомление. Раньше битые данные давали белый экран."}, {"id": "h-0266", "ts": "2026-11-26T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-52", "text": "Репозиторий, доска, макеты, рабочий продукт, отчёты по неделям — свести в один список со ссылками."}, {"id": "h-0271", "ts": "2026-11-26T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-53", "text": "Десктоп: дашборд, импорт, журнал, копилка. Мобильный дашборд, четыре состояния импорта, дизайн-система и токены. Плюс шесть экранов из отчёта 1 недели как референс «как было»."}, {"id": "h-0277", "ts": "2026-11-26T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-54", "text": "Структура: проблема → решение → демо → результаты → план. 5 минут общая часть + 1 минута на участника."}, {"id": "h-0251", "ts": "2026-11-26T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-49", "text": "перевёл в «В работе»"}, {"id": "h-0291", "ts": "2026-11-26T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-58", "text": "назначила исполнителем"}, {"id": "h-0290", "ts": "2026-11-26T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-58", "text": "создала задачу"}, {"id": "h-0258", "ts": "2026-11-25T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-50", "text": "закрыл задачу"}, {"id": "h-0257", "ts": "2026-11-25T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-50", "text": "Было захардкожено 01.11.2026, ручные траты уходили в прошлый месяц."}, {"id": "h-0262", "ts": "2026-11-25T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-51", "text": "Оценка 16 часов: разбор файла, маппинг колонок, предпросмотр, дубликаты. Переносим на этап 3."}, {"id": "h-0286", "ts": "2026-11-25T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-56", "text": "В README и плане обещан PWA, в коде манифеста нет. Переносим на этап 3 вместе с бэкендом."}, {"id": "h-0246", "ts": "2026-11-25T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-48", "text": "перевёл в «В работе»"}, {"id": "h-0256", "ts": "2026-11-25T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-50", "text": "перевёл в «В работе»"}, {"id": "h-0270", "ts": "2026-11-25T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-53", "text": "перевела в «В работе»"}, {"id": "h-0264", "ts": "2026-11-25T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-52", "text": "назначила исполнителем"}, {"id": "h-0275", "ts": "2026-11-25T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-54", "text": "назначила исполнителем"}, {"id": "h-0263", "ts": "2026-11-25T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-52", "text": "создала задачу"}, {"id": "h-0274", "ts": "2026-11-25T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-54", "text": "создала задачу"}, {"id": "h-0239", "ts": "2026-11-24T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-46", "text": "закрыла задачу"}, {"id": "h-0238", "ts": "2026-11-24T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-46", "text": "Нужен словарь: что считается расходом, что переводом, как отображаются снятия. Часть уже реализована в парсере."}, {"id": "h-0243", "ts": "2026-11-24T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-47", "text": "Согласен, это P2 — на демо хватает доната и KPI."}, {"id": "h-0247", "ts": "2026-11-24T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-48", "text": "По FR-07/FR-08 в журнале нужны редактирование и диалог подтверждения. Сейчас удаление без подтверждения."}, {"id": "h-0289", "ts": "2026-11-24T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-57", "text": "JWT, bcrypt, Prisma. По ТЗ D-01 перед запуском вне учебного проекта нужен режим с реальной авторизацией."}, {"id": "h-0250", "ts": "2026-11-24T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-49", "text": "назначил исполнителем"}, {"id": "h-0255", "ts": "2026-11-24T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-50", "text": "назначил исполнителем"}, {"id": "h-0249", "ts": "2026-11-24T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-49", "text": "создал задачу"}, {"id": "h-0254", "ts": "2026-11-24T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-50", "text": "создал задачу"}, {"id": "h-0245", "ts": "2026-11-23T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-48", "text": "назначил исполнителем"}, {"id": "h-0269", "ts": "2026-11-23T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-53", "text": "назначила исполнителем"}, {"id": "h-0285", "ts": "2026-11-23T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-56", "text": "назначил исполнителем"}, {"id": "h-0288", "ts": "2026-11-23T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-57", "text": "назначил исполнителем"}, {"id": "h-0244", "ts": "2026-11-23T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-48", "text": "создал задачу"}, {"id": "h-0268", "ts": "2026-11-23T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-53", "text": "создала задачу"}, {"id": "h-0284", "ts": "2026-11-23T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-56", "text": "создал задачу"}, {"id": "h-0287", "ts": "2026-11-23T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-57", "text": "создал задачу"}, {"id": "h-0219", "ts": "2026-11-22T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-42", "text": "закрыл задачу"}, {"id": "h-0229", "ts": "2026-11-22T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-44", "text": "закрыла задачу"}, {"id": "h-0234", "ts": "2026-11-22T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-45", "text": "закрыла задачу"}, {"id": "h-0218", "ts": "2026-11-22T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-42", "text": "Баннер при 100%, кнопка «Поставить новую цель» открывает настройку. Архивирование цели — в бэклог."}, {"id": "h-0228", "ts": "2026-11-22T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-44", "text": "Тексты для «нет операций» и «нет расходов за период», CTA загрузки выписки, статус банков «В разработке»."}, {"id": "h-0233", "ts": "2026-11-22T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-45", "text": "Аналитик: качество данных, прозрачность расчётов, мобильная аналитика, обратная связь при импорте."}, {"id": "h-0242", "ts": "2026-11-22T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-47", "text": "По WBS 3.2.2 нужен спаренный бар-чарт по месяцам. Переносим: сначала стабилизация и КТ."}, {"id": "h-0261", "ts": "2026-11-22T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-51", "text": "По FR-09/FR-10 и по аналитике CSV/XLSX — основной канал, PDF — дополнительный. Сейчас реализован только PDF."}, {"id": "h-0217", "ts": "2026-11-22T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-42", "text": "перевёл в «В работе»"}, {"id": "h-0232", "ts": "2026-11-22T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-45", "text": "перевела в «В работе»"}, {"id": "h-0209", "ts": "2026-11-21T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-40", "text": "закрыл задачу"}, {"id": "h-0214", "ts": "2026-11-21T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-41", "text": "закрыл задачу"}, {"id": "h-0224", "ts": "2026-11-21T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-43", "text": "закрыла задачу"}, {"id": "h-0207", "ts": "2026-11-21T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-40", "text": "Взнос = остаток / месяцы до срока, плюс дневной темп. Срок считается по фактической дате дедлайна."}, {"id": "h-0208", "ts": "2026-11-21T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-40", "text": "Формула совпадает с D-04: max(0, (цель − накоплено) / оставшиеся периоды)."}, {"id": "h-0213", "ts": "2026-11-21T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-41", "text": "На главной — процент, взнос и кнопка «Настроить» с переходом в раздел целей."}, {"id": "h-0206", "ts": "2026-11-21T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-40", "text": "перевёл в «В работе»"}, {"id": "h-0212", "ts": "2026-11-21T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-41", "text": "перевёл в «В работе»"}, {"id": "h-0227", "ts": "2026-11-21T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-44", "text": "перевела в «В работе»"}, {"id": "h-0216", "ts": "2026-11-21T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-42", "text": "назначил исполнителем"}, {"id": "h-0231", "ts": "2026-11-21T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-45", "text": "назначила исполнителем"}, {"id": "h-0215", "ts": "2026-11-21T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-42", "text": "создал задачу"}, {"id": "h-0230", "ts": "2026-11-21T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-45", "text": "создала задачу"}, {"id": "h-0203", "ts": "2026-11-20T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-39", "text": "закрыл задачу"}, {"id": "h-0202", "ts": "2026-11-20T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-39", "text": "Пресеты +1000/+3000/+5000, произвольная сумма, снятие с ограничением «не ниже нуля», подтверждение обнуления."}, {"id": "h-0223", "ts": "2026-11-20T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-43", "text": "Баланс первым, фильтр периода над аналитикой, категории под диаграммой. Выбор сектора касанием, повторное нажатие снимает выделение."}, {"id": "h-0201", "ts": "2026-11-20T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-39", "text": "перевёл в «В работе»"}, {"id": "h-0237", "ts": "2026-11-20T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-46", "text": "перевела в «В работе»"}, {"id": "h-0211", "ts": "2026-11-20T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-41", "text": "назначил исполнителем"}, {"id": "h-0260", "ts": "2026-11-20T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-51", "text": "назначил исполнителем"}, {"id": "h-0210", "ts": "2026-11-20T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-41", "text": "создал задачу"}, {"id": "h-0259", "ts": "2026-11-20T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-51", "text": "создал задачу"}, {"id": "h-0193", "ts": "2026-11-19T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-37", "text": "закрыл задачу"}, {"id": "h-0198", "ts": "2026-11-19T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-38", "text": "закрыл задачу"}, {"id": "h-0197", "ts": "2026-11-19T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-38", "text": "12 иконок достаточно: ноутбук, телефон, поездка, авто, жильё, подушка, учёба, подарок, велосипед, наушники, кольцо, игра."}, {"id": "h-0196", "ts": "2026-11-19T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-38", "text": "перевёл в «В работе»"}, {"id": "h-0222", "ts": "2026-11-19T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-43", "text": "перевела в «В работе»"}, {"id": "h-0205", "ts": "2026-11-19T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-40", "text": "назначил исполнителем"}, {"id": "h-0226", "ts": "2026-11-19T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-44", "text": "назначила исполнителем"}, {"id": "h-0241", "ts": "2026-11-19T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-47", "text": "назначил исполнителем"}, {"id": "h-0204", "ts": "2026-11-19T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-40", "text": "создал задачу"}, {"id": "h-0225", "ts": "2026-11-19T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-44", "text": "создала задачу"}, {"id": "h-0240", "ts": "2026-11-19T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-47", "text": "создал задачу"}, {"id": "h-0184", "ts": "2026-11-18T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-35", "text": "Это D-05 из варианта 3 — без единого справочника ломаются фильтры и аналитика."}, {"id": "h-0188", "ts": "2026-11-18T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-36", "text": "Сейчас воркер грузится с cdnjs — без интернета импорт не работает. Перевожу на локальный ?url-импорт."}, {"id": "h-0192", "ts": "2026-11-18T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-37", "text": "Название, целевая сумма, дедлайн-календарь, «уже накоплено» — всё редактируется и сохраняется."}, {"id": "h-0191", "ts": "2026-11-18T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-37", "text": "перевёл в «В работе»"}, {"id": "h-0200", "ts": "2026-11-18T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-39", "text": "назначил исполнителем"}, {"id": "h-0236", "ts": "2026-11-18T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-46", "text": "назначила исполнителем"}, {"id": "h-0199", "ts": "2026-11-18T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-39", "text": "создал задачу"}, {"id": "h-0235", "ts": "2026-11-18T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-46", "text": "создала задачу"}, {"id": "h-0195", "ts": "2026-11-17T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-38", "text": "назначил исполнителем"}, {"id": "h-0221", "ts": "2026-11-17T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-43", "text": "назначила исполнителем"}, {"id": "h-0194", "ts": "2026-11-17T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-38", "text": "создал задачу"}, {"id": "h-0220", "ts": "2026-11-17T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-43", "text": "создала задачу"}, {"id": "h-0179", "ts": "2026-11-16T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-34", "text": "закрыла задачу"}, {"id": "h-0183", "ts": "2026-11-16T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-35", "text": "В ручном вводе 13 категорий, в импорте 16: «Одежда», «Автомобиль», «Внесение наличных». Свожу к одному списку, миграция старых записей."}, {"id": "h-0177", "ts": "2026-11-16T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-34", "text": "перевела в «В работе»"}, {"id": "h-0190", "ts": "2026-11-16T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-37", "text": "назначил исполнителем"}, {"id": "h-0189", "ts": "2026-11-16T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-37", "text": "создал задачу"}, {"id": "h-0178", "ts": "2026-11-15T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-34", "text": "Собрала три отчёта в один архив, аналитик — спецификация UC/FR."}, {"id": "h-0187", "ts": "2026-11-15T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-36", "text": "перевёл в «В работе»"}, {"id": "h-0182", "ts": "2026-11-14T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-35", "text": "перевёл в «В работе»"}, {"id": "h-0176", "ts": "2026-11-14T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-34", "text": "назначила исполнителем"}, {"id": "h-0175", "ts": "2026-11-14T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-34", "text": "создала задачу"}, {"id": "h-0158", "ts": "2026-11-13T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-30", "text": "закрыл задачу"}, {"id": "h-0164", "ts": "2026-11-13T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-31", "text": "закрыла задачу"}, {"id": "h-0169", "ts": "2026-11-13T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-32", "text": "закрыла задачу"}, {"id": "h-0174", "ts": "2026-11-13T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-33", "text": "закрыла задачу"}, {"id": "h-0157", "ts": "2026-11-13T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-30", "text": "Разделители 3 px по дуге, сплошная палитра, контрастный центр с цветным бейджем категории. Сборка 1.35 с."}, {"id": "h-0163", "ts": "2026-11-13T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-31", "text": "В таблице области MVP отдельно вынесла, что не считаем обязательным: банки, состав корзины, мониторинг всех магазинов."}, {"id": "h-0168", "ts": "2026-11-13T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-32", "text": "Выбор файла, обработка, ошибка формата, завершение. Для дублей — «Такая операция уже есть»."}, {"id": "h-0173", "ts": "2026-11-13T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-33", "text": "Нужен текстовый эквивалент значений: не только цвет, но и подписи, крупные зоны касания."}, {"id": "h-0156", "ts": "2026-11-13T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-30", "text": "перевёл в «В работе»"}, {"id": "h-0172", "ts": "2026-11-13T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-33", "text": "перевела в «В работе»"}, {"id": "h-0186", "ts": "2026-11-13T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-36", "text": "назначил исполнителем"}, {"id": "h-0185", "ts": "2026-11-13T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-36", "text": "создал задачу"}, {"id": "h-0148", "ts": "2026-11-12T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-28", "text": "закрыл задачу"}, {"id": "h-0153", "ts": "2026-11-12T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-29", "text": "закрыл задачу"}, {"id": "h-0147", "ts": "2026-11-12T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-28", "text": "Формулировка «может закончиться на N дней раньше» честнее, чем «вы потратите всё» — оставляем."}, {"id": "h-0152", "ts": "2026-11-12T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-29", "text": "Редактирование остатка прямо из карточки, значение уходит в localStorage."}, {"id": "h-0162", "ts": "2026-11-12T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-31", "text": "10 сценариев, 32 требования, 10 бизнес-правил, 10 NFR. Приоритеты Must/Should/Could — предварительные."}, {"id": "h-0145", "ts": "2026-11-12T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-28", "text": "перевёл в «В работе»"}, {"id": "h-0151", "ts": "2026-11-12T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-29", "text": "перевёл в «В работе»"}, {"id": "h-0167", "ts": "2026-11-12T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-32", "text": "перевела в «В работе»"}, {"id": "h-0155", "ts": "2026-11-12T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-30", "text": "назначил исполнителем"}, {"id": "h-0181", "ts": "2026-11-12T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-35", "text": "назначил исполнителем"}, {"id": "h-0154", "ts": "2026-11-12T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-30", "text": "создал задачу"}, {"id": "h-0180", "ts": "2026-11-12T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-35", "text": "создал задачу"}, {"id": "h-0142", "ts": "2026-11-11T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-27", "text": "закрыл задачу"}, {"id": "h-0146", "ts": "2026-11-11T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-28", "text": "Баланс / средний дневной расход. Если денег хватает меньше чем до конца месяца — предупреждение."}, {"id": "h-0140", "ts": "2026-11-11T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-27", "text": "перевёл в «В работе»"}, {"id": "h-0161", "ts": "2026-11-11T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-31", "text": "перевела в «В работе»"}, {"id": "h-0150", "ts": "2026-11-11T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-29", "text": "назначил исполнителем"}, {"id": "h-0171", "ts": "2026-11-11T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-33", "text": "назначила исполнителем"}, {"id": "h-0149", "ts": "2026-11-11T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-29", "text": "создал задачу"}, {"id": "h-0170", "ts": "2026-11-11T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-33", "text": "создала задачу"}, {"id": "h-0141", "ts": "2026-11-10T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-27", "text": "Остаток по картам / дни до конца месяца. Зоны «безопасно» и «высокий темп», кнопка сверки баланса."}, {"id": "h-0144", "ts": "2026-11-10T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-28", "text": "назначил исполнителем"}, {"id": "h-0166", "ts": "2026-11-10T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-32", "text": "назначила исполнителем"}, {"id": "h-0143", "ts": "2026-11-10T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-28", "text": "создал задачу"}, {"id": "h-0165", "ts": "2026-11-10T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-32", "text": "создала задачу"}, {"id": "h-0139", "ts": "2026-11-09T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-27", "text": "назначил исполнителем"}, {"id": "h-0160", "ts": "2026-11-09T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-31", "text": "назначила исполнителем"}, {"id": "h-0138", "ts": "2026-11-09T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-27", "text": "создал задачу"}, {"id": "h-0159", "ts": "2026-11-09T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-31", "text": "создала задачу"}, {"id": "h-0091", "ts": "2026-11-08T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-17", "text": "закрыл задачу"}, {"id": "h-0112", "ts": "2026-11-08T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-21", "text": "закрыл задачу"}, {"id": "h-0117", "ts": "2026-11-08T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-22", "text": "закрыл задачу"}, {"id": "h-0122", "ts": "2026-11-08T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-23", "text": "закрыл задачу"}, {"id": "h-0127", "ts": "2026-11-08T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-24", "text": "закрыла задачу"}, {"id": "h-0132", "ts": "2026-11-08T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-25", "text": "закрыл задачу"}, {"id": "h-0137", "ts": "2026-11-08T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-26", "text": "закрыла задачу"}, {"id": "h-0090", "ts": "2026-11-08T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-17", "text": "Проверила палитру: цвет на диаграмме и в прогресс-баре совпадает, дальтоникам помогает подпись с процентом."}, {"id": "h-0111", "ts": "2026-11-08T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-21", "text": "Из D-07 беру разделение «остаток на дату выписки» и «расчётный баланс» — это объясняет текущее поведение дашборда."}, {"id": "h-0116", "ts": "2026-11-08T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-22", "text": "Комплект использовать вместе: вариант 3 — целевой, вариант 1 — рабочий на неделю, вариант 2 — объяснительный для защиты."}, {"id": "h-0121", "ts": "2026-11-08T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-23", "text": "Каждый файл автономен: inline CSS, без CDN, работает офлайн по двойному клику, есть перекрёстная навигация."}, {"id": "h-0126", "ts": "2026-11-08T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-24", "text": "4 страницы: что дал разбор референсов, сравнение вариантов, открытые D-02 и D-03, план на неделю 3."}, {"id": "h-0131", "ts": "2026-11-08T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-25", "text": "Донат, фикс Vite, состояние продукта и план следующего спринта."}, {"id": "h-0136", "ts": "2026-11-08T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-26", "text": "Зафиксировала: сумму и процент показывать рядом с названием, период выводить явно, продумать выбор сектора касанием."}, {"id": "h-0109", "ts": "2026-11-08T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-21", "text": "перевёл в «В работе»"}, {"id": "h-0115", "ts": "2026-11-08T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-22", "text": "перевёл в «В работе»"}, {"id": "h-0120", "ts": "2026-11-08T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-23", "text": "перевёл в «В работе»"}, {"id": "h-0125", "ts": "2026-11-08T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-24", "text": "перевела в «В работе»"}, {"id": "h-0130", "ts": "2026-11-08T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-25", "text": "перевёл в «В работе»"}, {"id": "h-0135", "ts": "2026-11-08T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-26", "text": "перевела в «В работе»"}, {"id": "h-0124", "ts": "2026-11-08T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-24", "text": "назначила исполнителем"}, {"id": "h-0129", "ts": "2026-11-08T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-25", "text": "назначил исполнителем"}, {"id": "h-0123", "ts": "2026-11-08T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-24", "text": "создала задачу"}, {"id": "h-0128", "ts": "2026-11-08T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-25", "text": "создал задачу"}, {"id": "h-0096", "ts": "2026-11-07T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-18", "text": "закрыл задачу"}, {"id": "h-0101", "ts": "2026-11-07T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-19", "text": "закрыл задачу"}, {"id": "h-0106", "ts": "2026-11-07T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-20", "text": "закрыл задачу"}, {"id": "h-0089", "ts": "2026-11-07T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-17", "text": "Сектора на stroke-dasharray, без библиотек. Наведение на сектор подсвечивает строку списка и наоборот."}, {"id": "h-0095", "ts": "2026-11-07T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-18", "text": "Vite слушал только IPv6 (::1), браузер по IPv4 получал ERR_CONNECTION_REFUSED. В vite.config.js добавил server.host = true."}, {"id": "h-0100", "ts": "2026-11-07T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-19", "text": "86 требований по 5 разделам, статусы ✅/🟡/🔴, ER-модель, 7 групп API, 12 дефектов с привязкой к файлам."}, {"id": "h-0105", "ts": "2026-11-07T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-20", "text": "5 сегментов, 14 модулей, 72 истории, 12 anti-requirements, метрики с порогами как гипотезы."}, {"id": "h-0110", "ts": "2026-11-07T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-21", "text": "4 контура: Сейчас / Деньги / Планы / Экономия. Реестр решений D-01…D-14, подтверждённая экономия, индекс полноты данных."}, {"id": "h-0088", "ts": "2026-11-07T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-17", "text": "перевёл в «В работе»"}, {"id": "h-0094", "ts": "2026-11-07T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-18", "text": "перевёл в «В работе»"}, {"id": "h-0099", "ts": "2026-11-07T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-19", "text": "перевёл в «В работе»"}, {"id": "h-0104", "ts": "2026-11-07T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-20", "text": "перевёл в «В работе»"}, {"id": "h-0103", "ts": "2026-11-07T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-20", "text": "назначил исполнителем"}, {"id": "h-0108", "ts": "2026-11-07T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-21", "text": "назначил исполнителем"}, {"id": "h-0114", "ts": "2026-11-07T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-22", "text": "назначил исполнителем"}, {"id": "h-0119", "ts": "2026-11-07T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-23", "text": "назначил исполнителем"}, {"id": "h-0102", "ts": "2026-11-07T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-20", "text": "создал задачу"}, {"id": "h-0107", "ts": "2026-11-07T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-21", "text": "создал задачу"}, {"id": "h-0113", "ts": "2026-11-07T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-22", "text": "создал задачу"}, {"id": "h-0118", "ts": "2026-11-07T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-23", "text": "создал задачу"}, {"id": "h-0085", "ts": "2026-11-06T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-16", "text": "закрыла задачу"}, {"id": "h-0083", "ts": "2026-11-06T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-16", "text": "перевела в «В работе»"}, {"id": "h-0093", "ts": "2026-11-06T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-18", "text": "назначил исполнителем"}, {"id": "h-0098", "ts": "2026-11-06T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-19", "text": "назначил исполнителем"}, {"id": "h-0134", "ts": "2026-11-06T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-26", "text": "назначила исполнителем"}, {"id": "h-0092", "ts": "2026-11-06T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-18", "text": "создал задачу"}, {"id": "h-0097", "ts": "2026-11-06T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-19", "text": "создал задачу"}, {"id": "h-0133", "ts": "2026-11-06T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-26", "text": "создала задачу"}, {"id": "h-0084", "ts": "2026-11-05T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-16", "text": "Дзен-мани, CoinKeeper, Rocket Money, Едадил, YNAB + Monobank, Keepa, Duolingo. По каждому: что берём и что не берём."}, {"id": "h-0087", "ts": "2026-11-05T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-17", "text": "назначил исполнителем"}, {"id": "h-0086", "ts": "2026-11-05T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-17", "text": "создал задачу"}, {"id": "h-0082", "ts": "2026-11-04T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-16", "text": "назначила исполнителем"}, {"id": "h-0081", "ts": "2026-11-04T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-16", "text": "создала задачу"}, {"id": "h-0055", "ts": "2026-11-02T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-10", "text": "закрыл задачу"}, {"id": "h-0060", "ts": "2026-11-02T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-11", "text": "закрыл задачу"}, {"id": "h-0065", "ts": "2026-11-02T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-12", "text": "закрыл задачу"}, {"id": "h-0070", "ts": "2026-11-02T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-13", "text": "закрыл задачу"}, {"id": "h-0053", "ts": "2026-11-02T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-10", "text": "Ключ: дата + сумма + тип + сигнатура описания. Дубликаты помечаю бейджем и снимаю галочку импорта."}, {"id": "h-0054", "ts": "2026-11-02T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-10", "text": "По ТЗ это отдельное правило BR-04 — поведение совпадает."}, {"id": "h-0064", "ts": "2026-11-02T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-12", "text": "Месяцы строю из дат транзакций, а не из хардкода. Скрытие категорий < 3% и аккордеон."}, {"id": "h-0069", "ts": "2026-11-02T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-13", "text": "Чистый старт: finsmart_tx, finsmart_goal, finsmart_balance. Кнопка полного сброса."}, {"id": "h-0052", "ts": "2026-11-02T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-10", "text": "перевёл в «В работе»"}, {"id": "h-0063", "ts": "2026-11-02T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-12", "text": "перевёл в «В работе»"}, {"id": "h-0068", "ts": "2026-11-02T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-13", "text": "перевёл в «В работе»"}, {"id": "h-0033", "ts": "2026-11-01T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-6", "text": "закрыл задачу"}, {"id": "h-0038", "ts": "2026-11-01T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-7", "text": "закрыл задачу"}, {"id": "h-0044", "ts": "2026-11-01T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-8", "text": "закрыл задачу"}, {"id": "h-0049", "ts": "2026-11-01T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-9", "text": "закрыл задачу"}, {"id": "h-0075", "ts": "2026-11-01T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-14", "text": "закрыла задачу"}, {"id": "h-0298", "ts": "2026-11-01T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-61", "text": "закрыла задачу"}, {"id": "h-0303", "ts": "2026-11-01T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-62", "text": "закрыл задачу"}, {"id": "h-0032", "ts": "2026-11-01T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-6", "text": "Отсек блоки ЭЦП — номер сертификата больше не превращается в операцию на 40 601 ₽."}, {"id": "h-0037", "ts": "2026-11-01T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-7", "text": "16 категорий 1:1 с приложением банка: переводы, супермаркеты, кафе, подписки, аптеки, питомцы, ЖКХ, транспорт, авто, одежда."}, {"id": "h-0042", "ts": "2026-11-01T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-8", "text": "Матчинг по сумме, дате и времени ±10 минут. Внесение наличных через банкомат исключено из гашения."}, {"id": "h-0043", "ts": "2026-11-01T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-8", "text": "Проверил на выписке с арендой 46 000 ₽ — внешний перевод остаётся в расходах, как и должно."}, {"id": "h-0048", "ts": "2026-11-01T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-9", "text": "10 168.27 + 930.28 = 11 098.55 ₽ — сходится с выпиской до копейки."}, {"id": "h-0059", "ts": "2026-11-01T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-11", "text": "Список с типом, категорией, датой, источником, поиском и фильтром по типу. Удаление пока без подтверждения."}, {"id": "h-0074", "ts": "2026-11-01T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-14", "text": "Титул + 6 скриншотов текущего интерфейса, текстовой части почти нет — усилю в следующих неделях."}, {"id": "h-0297", "ts": "2026-11-01T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-61", "text": "Модули, сущности, REST, NFR, риски. Отдельно зафиксировано: TypeScript и бэкенд — предмет согласования, а не факт."}, {"id": "h-0302", "ts": "2026-11-01T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-62", "text": "Парсер, зеркальные переводы, дедупликация, дашборд, мультибанковский селектор — что сделано и в каком состоянии."}, {"id": "h-0036", "ts": "2026-11-01T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-7", "text": "перевёл в «В работе»"}, {"id": "h-0041", "ts": "2026-11-01T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-8", "text": "перевёл в «В работе»"}, {"id": "h-0047", "ts": "2026-11-01T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-9", "text": "перевёл в «В работе»"}, {"id": "h-0073", "ts": "2026-11-01T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-14", "text": "перевела в «В работе»"}, {"id": "h-0296", "ts": "2026-11-01T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-61", "text": "перевела в «В работе»"}, {"id": "h-0301", "ts": "2026-11-01T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-62", "text": "перевёл в «В работе»"}, {"id": "h-0046", "ts": "2026-11-01T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-9", "text": "назначил исполнителем"}, {"id": "h-0051", "ts": "2026-11-01T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-10", "text": "назначил исполнителем"}, {"id": "h-0067", "ts": "2026-11-01T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-13", "text": "назначил исполнителем"}, {"id": "h-0045", "ts": "2026-11-01T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-9", "text": "создал задачу"}, {"id": "h-0050", "ts": "2026-11-01T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-10", "text": "создал задачу"}, {"id": "h-0066", "ts": "2026-11-01T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-13", "text": "создал задачу"}, {"id": "h-0058", "ts": "2026-10-31T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-11", "text": "перевёл в «В работе»"}, {"id": "h-0040", "ts": "2026-10-31T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-8", "text": "назначил исполнителем"}, {"id": "h-0062", "ts": "2026-10-31T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-12", "text": "назначил исполнителем"}, {"id": "h-0072", "ts": "2026-10-31T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-14", "text": "назначила исполнителем"}, {"id": "h-0300", "ts": "2026-10-31T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-62", "text": "назначил исполнителем"}, {"id": "h-0039", "ts": "2026-10-31T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-8", "text": "создал задачу"}, {"id": "h-0061", "ts": "2026-10-31T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-12", "text": "создал задачу"}, {"id": "h-0071", "ts": "2026-10-31T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-14", "text": "создала задачу"}, {"id": "h-0299", "ts": "2026-10-31T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-62", "text": "создал задачу"}, {"id": "h-0031", "ts": "2026-10-30T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-6", "text": "pdfjs-dist: собираю строки по X/Y. Дата/время X<110, категория 130–355, сумма 355–480, остаток X>=480."}, {"id": "h-0030", "ts": "2026-10-30T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-6", "text": "перевёл в «В работе»"}, {"id": "h-0035", "ts": "2026-10-30T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-7", "text": "назначил исполнителем"}, {"id": "h-0295", "ts": "2026-10-30T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-61", "text": "назначила исполнителем"}, {"id": "h-0034", "ts": "2026-10-30T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-7", "text": "создал задачу"}, {"id": "h-0294", "ts": "2026-10-30T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-61", "text": "создала задачу"}, {"id": "h-0016", "ts": "2026-10-29T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-3", "text": "закрыл задачу"}, {"id": "h-0021", "ts": "2026-10-29T18:00:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-4", "text": "закрыл задачу"}, {"id": "h-0020", "ts": "2026-10-29T13:30:00+05:00", "actor": "mukhin", "action": "comment", "cardId": "FS-4", "text": "Боковая навигация и сетка карточек готовы, проверил на 1280 и 1920."}, {"id": "h-0019", "ts": "2026-10-29T11:20:00+05:00", "actor": "mukhin", "action": "status", "cardId": "FS-4", "text": "перевёл в «В работе»"}, {"id": "h-0057", "ts": "2026-10-29T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-11", "text": "назначил исполнителем"}, {"id": "h-0056", "ts": "2026-10-29T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-11", "text": "создал задачу"}, {"id": "h-0011", "ts": "2026-10-28T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-2", "text": "закрыл задачу"}, {"id": "h-0015", "ts": "2026-10-28T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-3", "text": "P0 — операции, категории, журнал, дашборд. P1 — цели и импорт CSV/XLSX. P2 — рекомендации и графики."}, {"id": "h-0009", "ts": "2026-10-28T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-2", "text": "перевёл в «В работе»"}, {"id": "h-0014", "ts": "2026-10-28T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-3", "text": "перевёл в «В работе»"}, {"id": "h-0029", "ts": "2026-10-28T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-6", "text": "назначил исполнителем"}, {"id": "h-0028", "ts": "2026-10-28T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-6", "text": "создал задачу"}, {"id": "h-0006", "ts": "2026-10-27T18:00:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-1", "text": "закрыл задачу"}, {"id": "h-0005", "ts": "2026-10-27T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-1", "text": "Зафиксировала в PROJECT_MEMORY правило: сначала обсуждаем вариант, потом код."}, {"id": "h-0010", "ts": "2026-10-27T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-2", "text": "React 19 + Vite + Tailwind 3 + Lucide. Бэкенд откладываем: сначала сквозной клиентский сценарий."}, {"id": "h-0003", "ts": "2026-10-27T11:20:00+05:00", "actor": "simonov", "action": "status", "cardId": "FS-1", "text": "перевёл в «В работе»"}, {"id": "h-0018", "ts": "2026-10-27T09:45:00+05:00", "actor": "mukhin", "action": "assign", "cardId": "FS-4", "text": "назначил исполнителем"}, {"id": "h-0017", "ts": "2026-10-27T09:40:00+05:00", "actor": "mukhin", "action": "create", "cardId": "FS-4", "text": "создал задачу"}, {"id": "h-0004", "ts": "2026-10-26T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-1", "text": "Создал репозиторий fexonchik/finsmart, ветка main. Коммиты на русском, Conventional Commits."}, {"id": "h-0002", "ts": "2026-10-26T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-1", "text": "назначил исполнителем"}, {"id": "h-0008", "ts": "2026-10-26T09:45:00+05:00", "actor": "simonov", "action": "assign", "cardId": "FS-2", "text": "назначил исполнителем"}, {"id": "h-0013", "ts": "2026-10-26T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-3", "text": "назначил исполнителем"}, {"id": "h-0001", "ts": "2026-10-26T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-1", "text": "создал задачу"}, {"id": "h-0007", "ts": "2026-10-26T09:40:00+05:00", "actor": "simonov", "action": "create", "cardId": "FS-2", "text": "создал задачу"}, {"id": "h-0012", "ts": "2026-10-26T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-3", "text": "создал задачу"}, {"id": "h-0027", "ts": "2026-10-25T18:00:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-5", "text": "закрыла задачу"}, {"id": "h-0314", "ts": "2026-10-25T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-60", "text": "закрыл задачу"}, {"id": "h-0026", "ts": "2026-10-25T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-5", "text": "Эскиз читается, беру структуру карточек KPI за основу вёрстки."}, {"id": "h-0313", "ts": "2026-10-25T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-60", "text": "Пять недель, критерии завершения, правило «не добавляем крупные функции без замены задач». Перенесла из журнала проекта."}, {"id": "h-0312", "ts": "2026-10-25T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-60", "text": "перевёл в «В работе»"}, {"id": "h-0080", "ts": "2026-10-24T18:00:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-15", "text": "закрыла задачу"}, {"id": "h-0025", "ts": "2026-10-24T13:30:00+05:00", "actor": "lyu", "action": "comment", "cardId": "FS-5", "text": "9 состояний: обзор, журнал, цели, категории, модалка новой цели, вход. Собрала в HTML-эскиз."}, {"id": "h-0079", "ts": "2026-10-24T13:30:00+05:00", "actor": "kosobokova", "action": "comment", "cardId": "FS-15", "text": "5 аналогов, границы MVP, формула полной стоимости, риски 152-ФЗ. Отдельно — запрет на психологические ярлыки."}, {"id": "h-0311", "ts": "2026-10-24T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-60", "text": "назначил исполнителем"}, {"id": "h-0310", "ts": "2026-10-24T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-60", "text": "создал задачу"}, {"id": "h-0309", "ts": "2026-10-23T18:00:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-59", "text": "закрыл задачу"}, {"id": "h-0307", "ts": "2026-10-23T13:30:00+05:00", "actor": "zyuban", "action": "comment", "cardId": "FS-59", "text": "Пять разделов: аутентификация, операции, аналитика, цели, категории. ER: User, Category, Transaction, Goal. Перенесла из журнала проекта."}, {"id": "h-0308", "ts": "2026-10-23T13:30:00+05:00", "actor": "simonov", "action": "comment", "cardId": "FS-59", "text": "По ER-модели сразу видно, чего не хватает: счёт как сущность и бюджеты."}, {"id": "h-0024", "ts": "2026-10-23T11:20:00+05:00", "actor": "lyu", "action": "status", "cardId": "FS-5", "text": "перевела в «В работе»"}, {"id": "h-0078", "ts": "2026-10-22T11:20:00+05:00", "actor": "kosobokova", "action": "status", "cardId": "FS-15", "text": "перевела в «В работе»"}, {"id": "h-0306", "ts": "2026-10-21T11:20:00+05:00", "actor": "zyuban", "action": "status", "cardId": "FS-59", "text": "перевёл в «В работе»"}, {"id": "h-0023", "ts": "2026-10-21T09:45:00+05:00", "actor": "lyu", "action": "assign", "cardId": "FS-5", "text": "назначила исполнителем"}, {"id": "h-0022", "ts": "2026-10-21T09:40:00+05:00", "actor": "lyu", "action": "create", "cardId": "FS-5", "text": "создала задачу"}, {"id": "h-0077", "ts": "2026-10-20T09:45:00+05:00", "actor": "kosobokova", "action": "assign", "cardId": "FS-15", "text": "назначила исполнителем"}, {"id": "h-0076", "ts": "2026-10-20T09:40:00+05:00", "actor": "kosobokova", "action": "create", "cardId": "FS-15", "text": "создала задачу"}, {"id": "h-0305", "ts": "2026-10-19T09:45:00+05:00", "actor": "zyuban", "action": "assign", "cardId": "FS-59", "text": "назначил исполнителем"}, {"id": "h-0304", "ts": "2026-10-19T09:40:00+05:00", "actor": "zyuban", "action": "create", "cardId": "FS-59", "text": "создал задачу"}]};
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const DOW = ['вс','пн','вт','ср','чт','пт','сб'];
+const DOW = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+const ST_LABEL = { done: 'Готово', in_progress: 'В работе', review: 'На проверке', backlog: 'Бэклог' };
+const ACTION_LABEL = { create:'создал(а)', assign:'назначил(а)', status:'перевёл(а)', comment:'оставил(а) комментарий', update:'изменил(а)', delete:'удалил(а)', import:'загрузил(а) доску' };
 
+let DATA = SEED;
+let state = { view:'board', sprint:'all', epic:'all', person:'all', q:'', actor:null };
+let API_MODE = 'local';
+let saveTimer = null;
+let lastEventId = null;
+
+/* ---------------- слой хранения ---------------- */
+const Store = {
+  async detect(){
+    try {
+      const r = await fetch('api/health', { cache: 'no-store' });
+      if (!r.ok) return false;
+      const j = await r.json();
+      API_MODE = j && j.ok ? 'server' : 'local';
+      return API_MODE === 'server';
+    } catch (e) { API_MODE = 'local'; return false; }
+  },
+  async load(){
+    try {
+      const r = await fetch('api/board', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return (j && Array.isArray(j.cards)) ? j : null;
+    } catch (e) { return null; }
+  },
+  async save(doc){
+    if (API_MODE === 'server') {
+      const r = await fetch('api/board', {
+        method:'POST', headers:{'Content-Type':'application/json','X-Actor': state.actor || ''}, body: JSON.stringify(doc)
+      });
+      if (!r.ok) throw new Error('save failed');
+    } else {
+      localStorage.setItem('finsmart_board', JSON.stringify(doc));
+      localStorage.setItem('finsmart_board_saved', new Date().toISOString());
+    }
+  },
+  local(){
+    try {
+      const raw = localStorage.getItem('finsmart_board');
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  },
+  // статическая публикация: данные рядом с index.html (для ссылки проверяющим)
+  async staticFile(){
+    try {
+      const r = await fetch('board_data.json', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return (j && Array.isArray(j.cards)) ? j : null;
+    } catch (e) { return null; }
+  }
+};
+
+function persist(){
+  $('#sync').innerHTML = '<span style="color:#fbbf24">сохранение…</span>';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    try {
+      await Store.save(DATA);
+      const t = new Date().toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
+      $('#sync').innerHTML = (API_MODE === 'server' ? 'сервер · <b>сохранено ' : 'браузер · <b>сохранено ') + t + '</b>';
+      lastEventId = DATA.history && DATA.history[0] ? DATA.history[0].id : lastEventId;
+    } catch (e) {
+      $('#sync').innerHTML = '<span style="color:#fca5a5">ошибка сохранения</span>';
+      toast('Не удалось сохранить: проверьте, запущен ли server.py');
+    }
+  }, 500);
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------------- утилиты ---------------- */
+function person(id){ return DATA.people[id] || { short:id, name:id, initials:'??', color:'#64748b', role:'' }; }
+function epic(id){ return DATA.epics[id] || { title:id, color:'#94a3b8' }; }
+function avatar(id, extra=''){
+  const p = person(id);
+  return `<span class="av ${extra}" style="background:${p.color}" title="${esc(p.name)}">${esc(p.initials)}</span>`;
+}
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function fmtDate(iso){
-  if(!iso) return '—';
-  const d = new Date(iso + 'T00:00:00');
+  if (!iso) return '—';
+  const d = new Date(iso.length > 10 ? iso : iso + 'T00:00:00');
   return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3) + '.';
 }
 function fmtFull(iso){
-  if(!iso) return '—';
-  const d = new Date(iso + 'T00:00:00');
+  if (!iso) return '—';
+  const d = new Date(iso.length > 10 ? iso : iso + 'T00:00:00');
   return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
 }
 function fmtShort(iso){
-  const d = new Date(iso + 'T00:00:00');
+  if (!iso) return '—';
+  const d = new Date(iso.length > 10 ? iso : iso + 'T00:00:00');
   return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0,3) + ' ' + d.getFullYear();
 }
-const ST_LABEL = {done:'Готово', in_progress:'В работе', review:'На проверке', backlog:'Бэклог'};
-
-const today = new Date('2026-11-27T00:00:00');
-const state = { tab:'board', sprint:'all', epic:'all', person:'all', q:'' };
-
-function person(id){ return DATA.people[id]; }
-function epic(id){ return DATA.epics[id]; }
-function avatar(id, extra=''){
-  const p = person(id);
-  return `<span class="av ${extra}" style="background:${p.color}" title="${p.name}">${p.initials}</span>`;
+function today(){ const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtTime(iso){
+  const d = new Date(iso);
+  return d.toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit' });
 }
+function byId(id){ return DATA.cards.find(c => c.id === id); }
+function nextCardId(){
+  const nums = DATA.cards.map(c => parseInt(String(c.id).replace(/\D/g,''), 10)).filter(n => !isNaN(n));
+  return 'FS-' + (Math.max(0, ...nums) + 1);
+}
+
+/* ---------------- журнал изменений ---------------- */
+function log(action, cardId, text){
+  if (!DATA.history) DATA.history = [];
+  DATA.history.unshift({
+    id: 'h-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
+    ts: nowISO(), actor: state.actor, action, cardId, text: text || ''
+  });
+  if (DATA.history.length > 2000) DATA.history.length = 2000;
+}
+
+/* ---------------- фильтры и рендер ---------------- */
 function match(c){
-  if(state.sprint !== 'all' && c.sprint !== state.sprint) return false;
-  if(state.epic !== 'all' && c.epic !== state.epic) return false;
-  if(state.person !== 'all' && c.assignee !== state.person) return false;
-  if(state.q){
+  if (state.sprint !== 'all' && c.sprint !== state.sprint) return false;
+  if (state.epic !== 'all' && c.epic !== state.epic) return false;
+  if (state.person === 'mine') { if (c.assignee !== state.actor) return false; }
+  else if (state.person !== 'all' && c.assignee !== state.person) return false;
+  if (state.q){
     const q = state.q.toLowerCase();
-    const hay = [c.id, c.title, person(c.assignee).name, epic(c.epic).title,
-                 ...c.comments.map(x => x.text)].join(' ').toLowerCase();
-    if(!hay.includes(q)) return false;
+    const hay = [c.id, c.title, person(c.assignee).name, epic(c.epic).title, ...(c.comments||[]).map(x => x.text)].join(' ').toLowerCase();
+    if (!hay.includes(q)) return false;
   }
   return true;
 }
@@ -278,31 +384,22 @@ function filtered(){ return DATA.cards.filter(match); }
 
 function renderSidebar(){
   const cards = DATA.cards;
-  const cnt = (f) => cards.filter(f).length;
-  const total = cards.length;
+  const cnt = f => cards.filter(f).length;
   $('#sprintFilters').innerHTML =
-    `<button class="filter ${state.sprint==='all'?'active':''}" data-sprint="all">
-       <span class="dot" style="background:#94a3b8"></span>Все спринты<span class="count">${total}</span></button>` +
+    `<button class="filter ${state.sprint==='all'?'active':''}" data-sprint="all"><span class="dot" style="background:#94a3b8"></span>Все спринты<span class="count">${cards.length}</span></button>` +
     Object.entries(DATA.sprints).map(([k,v]) =>
-      `<button class="filter ${state.sprint===k?'active':''}" data-sprint="${k}" title="${v.goal}">
-         <span class="dot" style="background:#2563eb"></span>${v.title.replace(' · ',' · ').replace(/^Спринт /,'С')}
-         <span class="count">${cnt(c=>c.sprint===k)}</span></button>`).join('');
+      `<button class="filter ${state.sprint===k?'active':''}" data-sprint="${k}" title="${esc(v.goal)}"><span class="dot" style="background:#2563eb"></span>${esc(v.title.replace(/^Спринт /,'С'))}<span class="count">${cnt(c=>c.sprint===k)}</span></button>`).join('');
 
   $('#epicFilters').innerHTML =
-    `<button class="filter ${state.epic==='all'?'active':''}" data-epic="all">
-       <span class="dot" style="background:#94a3b8"></span>Все эпики<span class="count">${total}</span></button>` +
+    `<button class="filter ${state.epic==='all'?'active':''}" data-epic="all"><span class="dot" style="background:#94a3b8"></span>Все эпики<span class="count">${cards.length}</span></button>` +
     Object.entries(DATA.epics).map(([k,v]) =>
-      `<button class="filter ${state.epic===k?'active':''}" data-epic="${k}">
-         <span class="dot" style="background:${v.color}"></span>${v.title}
-         <span class="count">${cnt(c=>c.epic===k)}</span></button>`).join('');
+      `<button class="filter ${state.epic===k?'active':''}" data-epic="${k}"><span class="dot" style="background:${v.color}"></span>${esc(v.title)}<span class="count">${cnt(c=>c.epic===k)}</span></button>`).join('');
 
   $('#peopleFilters').innerHTML =
-    `<button class="filter ${state.person==='all'?'active':''}" data-person="all">
-       <span class="dot" style="background:#94a3b8"></span>Вся команда<span class="count">${total}</span></button>` +
+    `<button class="filter ${state.person==='all'?'active':''}" data-person="all"><span class="dot" style="background:#94a3b8"></span>Вся команда<span class="count">${cards.length}</span></button>` +
+    `<button class="filter ${state.person==='mine'?'active':''}" data-person="mine"><span class="dot" style="background:#1d4ed8"></span>Мои задачи<span class="count">${cnt(c=>c.assignee===state.actor)}</span></button>` +
     Object.entries(DATA.people).map(([k,p]) =>
-      `<button class="filter ${state.person===k?'active':''}" data-person="${k}">
-         <span class="dot" style="background:${p.color}"></span>${p.short}
-         <span class="count">${cnt(c=>c.assignee===k)}</span></button>`).join('');
+      `<button class="filter ${state.person===k?'active':''}" data-person="${k}"><span class="dot" style="background:${p.color}"></span>${esc(p.short)}<span class="count">${cnt(c=>c.assignee===k)}</span></button>`).join('');
 
   $$('[data-sprint]').forEach(b => b.onclick = () => { state.sprint = b.dataset.sprint; render(); });
   $$('[data-epic]').forEach(b => b.onclick = () => { state.epic = b.dataset.epic; render(); });
@@ -310,16 +407,16 @@ function renderSidebar(){
 }
 
 function cardHTML(c){
-  const e = epic(c.epic);
-  const p = person(c.assignee);
-  const isLate = c.due && !c.done && new Date(c.due) < today;
-  return `<article class="card" data-id="${c.id}" style="border-left-color:${e.color}">
-    <div class="id">${c.id} · ${c.sprint}</div>
-    <div class="epic" style="background:${e.color}18;color:${e.color}">${e.title}</div>
-    <div class="ttl">${c.title}</div>
+  const e = epic(c.epic), p = person(c.assignee);
+  const isLate = c.due && !c.done && new Date(c.due) < new Date();
+  const mine = c.assignee === state.actor;
+  return `<article class="card" data-id="${c.id}" draggable="true" style="border-left-color:${e.color}">
+    <div class="id">${c.id} · ${c.sprint} ${mine ? '<span class="mine">моя</span>' : ''}</div>
+    <div class="epic" style="background:${e.color}18;color:${e.color}">${esc(e.title)}</div>
+    <div class="ttl">${esc(c.title)}</div>
     <div class="foot">
       ${avatar(c.assignee)}
-      <span class="badge-cm" title="Комментарии">💬 ${c.comments.length}</span>
+      <span class="badge-cm" title="Комментарии">💬 ${(c.comments||[]).length}</span>
       <span title="Оценка / факт, ч">${c.estimate}–${c.spent} ч</span>
       <span class="due ${isLate ? 'late' : ''}" title="Дедлайн">📅 ${fmtDate(c.due)}</span>
     </div>
@@ -330,66 +427,89 @@ function renderBoard(){
   const cards = filtered();
   $('#view').innerHTML = `<div class="board">` + DATA.columns.map(col => {
     const list = cards.filter(c => c.status === col.id);
-    const color = {backlog:'#94a3b8', in_progress:'#2563eb', review:'#d97706', done:'#059669'}[col.id];
-    return `<section class="col">
+    const color = { backlog:'#94a3b8', in_progress:'#2563eb', review:'#d97706', done:'#059669' }[col.id];
+    return `<section class="col" data-col="${col.id}">
       <div class="col-head">
         <span class="bar" style="background:${color}"></span>
-        <span class="name">${col.title}</span>
+        <span class="name">${esc(col.title)}</span>
         <span class="n">${list.length}</span>
+        <button class="col-add" data-add="${col.id}" title="Добавить задачу в «${esc(col.title)}»">＋</button>
       </div>
       ${list.length ? list.map(cardHTML).join('') : '<div class="empty">Нет задач</div>'}
     </section>`;
   }).join('') + `</div>`;
-  $$('.card').forEach(el => el.onclick = () => openModal(el.dataset.id));
+
+  $$('.card').forEach(el => {
+    el.onclick = () => openCard(el.dataset.id);
+    el.ondragstart = (e) => { el.classList.add('dragging'); e.dataTransfer.setData('text/plain', el.dataset.id); };
+    el.ondragend = () => el.classList.remove('dragging');
+  });
+  $$('[data-add]').forEach(b => b.onclick = (e) => { e.stopPropagation(); createCard(b.dataset.add); });
+  $$('.col').forEach(col => {
+    col.ondragover = (e) => { e.preventDefault(); col.classList.add('dragover'); };
+    col.ondragleave = () => col.classList.remove('dragover');
+    col.ondrop = (e) => {
+      e.preventDefault();
+      col.classList.remove('dragover');
+      const id = e.dataTransfer.getData('text/plain');
+      moveCard(id, col.dataset.col);
+    };
+  });
 }
 
 function renderList(){
   const cards = filtered().sort((a,b) => (a.due||'9999').localeCompare(b.due||'9999'));
   $('#view').innerHTML = `<table class="list">
-    <thead><tr>
-      <th style="width:78px">ID</th><th>Задача</th><th style="width:190px">Эпик</th>
-      <th style="width:160px">Исполнитель</th><th style="width:88px">Дедлайн</th>
-      <th style="width:108px">Статус</th><th style="width:70px">Часы</th>
-    </tr></thead>
+    <thead><tr><th style="width:78px">ID</th><th>Задача</th><th style="width:180px">Эпик</th>
+      <th style="width:170px">Исполнитель</th><th style="width:92px">Дедлайн</th><th style="width:112px">Статус</th><th style="width:74px">Часы</th></tr></thead>
     <tbody>` + cards.map(c => `<tr data-id="${c.id}" style="cursor:pointer">
       <td style="color:#94a3b8;font-weight:600">${c.id}</td>
-      <td>${c.title}</td>
-      <td><span class="epic" style="background:${epic(c.epic).color}18;color:${epic(c.epic).color}">${epic(c.epic).title}</span></td>
-      <td>${avatar(c.assignee)} <span style="margin-left:5px">${person(c.assignee).short}</span></td>
+      <td>${esc(c.title)}</td>
+      <td><span class="epic" style="background:${epic(c.epic).color}18;color:${epic(c.epic).color}">${esc(epic(c.epic).title)}</span></td>
+      <td>${avatar(c.assignee)} <span style="margin-left:5px">${esc(person(c.assignee).short)}</span></td>
       <td>${fmtDate(c.due)}</td>
       <td><span class="st ${c.status}">${ST_LABEL[c.status]}</span></td>
       <td style="color:#64748b">${c.spent}/${c.estimate}</td>
     </tr>`).join('') + `</tbody></table>`;
-  $$('tr[data-id]').forEach(el => el.onclick = () => openModal(el.dataset.id));
+  $$('tr[data-id]').forEach(el => el.onclick = () => openCard(el.dataset.id));
 }
 
-function events(){
-  const out = [];
-  DATA.cards.forEach(c => {
-    out.push({date:c.created, time:'10:00', who:c.assignee, kind:'create', card:c,
-      text:`создал(а) задачу <span class="id">${c.id}</span> — ${c.title}`});
-    if(c.done) out.push({date:c.done, time:'18:00', who:c.assignee, kind:'done', card:c,
-      text:`закрыл(а) <span class="id">${c.id}</span> — ${c.title}`});
-    c.comments.forEach(cm => out.push({date:cm.date, time:'14:00', who:cm.who, kind:'comment', card:c,
-      text:`${cm.text} <span class="id">${c.id}</span>`}));
-  });
-  out.sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time));
-  return out;
+function evText(ev){
+  const t = esc(ev.text || '');
+  const p = DATA.people[ev.actor] || {};
+  const f = p.gender === 'f';
+  const verbs = {
+    comment: f ? 'оставила комментарий' : 'оставил комментарий',
+    update:  f ? 'изменила' : 'изменил',
+    import:  f ? 'загрузила доску' : 'загрузил доску',
+    delete:  f ? 'удалила задачу' : 'удалил задачу'
+  };
+  if (['create','assign','status'].includes(ev.action)) return t || esc(ACTION_LABEL[ev.action] || '');
+  const label = verbs[ev.action] || esc(ACTION_LABEL[ev.action] || ev.action);
+  if (ev.action === 'update') return label + (t ? ': ' + t : '');
+  return label + (t ? ' — ' + t : '');
 }
 
 function renderFeed(){
-  const list = events().slice(0, 160);
+  const list = (DATA.history || []).slice(0, 400);
   let html = '', last = '';
+  if (!list.length) {
+    html = '<div class="empty">Пока нет изменений</div>';
+  }
   list.forEach(ev => {
-    if(ev.date !== last){
-      last = ev.date;
-      const d = new Date(ev.date + 'T00:00:00');
+    const d = new Date(ev.ts);
+    const day = d.toISOString().slice(0,10);
+    if (day !== last){
+      last = day;
       html += `<div class="day">${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()} · ${DOW[d.getDay()]}</div>`;
     }
+    const card = byId(ev.cardId);
+    const title = card ? card.title : ev.cardId;
+    const tag = ev.action === 'comment' ? 'комментарий' : ev.action === 'status' ? 'статус' : ev.action === 'create' ? 'создание' : ev.action === 'assign' ? 'назначение' : 'изменение';
     html += `<div class="ev">
-      <div class="time">${ev.time}</div>
-      ${avatar(ev.who)}
-      <div class="txt"><b>${person(ev.who).short}</b> ${ev.text}</div>
+      <div class="time">${fmtTime(ev.ts)}</div>
+      ${avatar(ev.actor)}
+      <div class="txt"><span class="tag">${tag}</span><b>${esc(person(ev.actor).short)}</b> ${evText(ev)} <span class="id">${esc(ev.cardId)} · ${esc(title)}</span></div>
     </div>`;
   });
   $('#view').innerHTML = `<div class="feed">${html}</div>`;
@@ -398,137 +518,288 @@ function renderFeed(){
 function renderTeam(){
   const cards = DATA.cards;
   const done = cards.filter(c => c.status === 'done').length;
-  const spent = cards.reduce((s,c) => s + c.spent, 0);
-  const est = cards.reduce((s,c) => s + c.estimate, 0);
+  const spent = cards.reduce((s,c) => s + Number(c.spent||0), 0);
+  const est = cards.reduce((s,c) => s + Number(c.estimate||0), 0);
   const byPerson = Object.entries(DATA.people).map(([k,p]) => {
     const mine = cards.filter(c => c.assignee === k);
-    return {k, p, n:mine.length, done:mine.filter(c=>c.status==='done').length,
-            h:mine.reduce((s,c)=>s+c.spent,0), est:mine.reduce((s,c)=>s+c.estimate,0)};
+    return { k, p, n:mine.length, done:mine.filter(c=>c.status==='done').length,
+             h:mine.reduce((s,c)=>s+Number(c.spent||0),0), open:mine.filter(c=>c.status!=='done').length };
   });
   const byEpic = Object.entries(DATA.epics).map(([k,e]) => {
     const mine = cards.filter(c => c.epic === k);
-    return {k, e, n:mine.length, done:mine.filter(c=>c.status==='done').length};
+    return { k, e, n:mine.length, done:mine.filter(c=>c.status==='done').length };
   }).sort((a,b) => b.n - a.n);
-  const maxN = Math.max(...byPerson.map(x => x.n));
+  const maxN = Math.max(1, ...byPerson.map(x => x.n));
 
   $('#view').innerHTML = `
     <div class="kpis">
       <div class="kpi"><div class="v">${cards.length}</div><div class="l">задач в проекте</div></div>
       <div class="kpi"><div class="v">${done}</div><div class="l">закрыто (${Math.round(done/cards.length*100)}%)</div></div>
       <div class="kpi"><div class="v">${Math.round(spent)} ч</div><div class="l">фактических трудозатрат</div></div>
-      <div class="kpi"><div class="v">${Object.keys(DATA.sprints).length}</div><div class="l">итераций · 19.10–29.11</div></div>
+      <div class="kpi"><div class="v">${Object.keys(DATA.sprints).length}</div><div class="l">итераций · ${fmtShort(DATA.period.start)}–${fmtShort(DATA.period.end)}</div></div>
     </div>
     <div class="grid2">
-      <div class="panel">
-        <h3>Вклад участников</h3>
-        <div class="body" style="padding:0">
-          ${byPerson.map(({k,p,n,done,h,est}) => `
-            <div class="person">
-              ${avatar(k)}
-              <div>
-                <div class="nm">${p.name}</div>
-                <div class="rl">${p.role} · ${done}/${n} задач закрыто · ${Math.round(h)} из ${est} ч</div>
-                <div class="hb" style="width:${Math.round(n/maxN*100)}%"><i style="background:${p.color}"></i></div>
-              </div>
-              <div class="nums">${n} задач<br>${Math.round(h)} ч</div>
-            </div>`).join('')}
-        </div>
-      </div>
-      <div class="panel">
-        <h3>Задачи по эпикам</h3>
-        <div class="body" style="padding:0 0 8px">
-          ${byEpic.map(({k,e,n,done}) => `
-            <div class="row-line">
-              <span class="nm">${e.title}</span>
-              <span class="n">${done}/${n}</span>
-              <span class="track"><i style="width:${Math.round(done/n*100)}%;background:${e.color}"></i></span>
-            </div>`).join('')}
-        </div>
-      </div>
+      <div class="panel"><h3>Вклад участников</h3><div class="body" style="padding:0">
+        ${byPerson.map(({k,p,n,done,h,open}) => `
+          <div class="person">${avatar(k)}
+            <div><div class="nm">${esc(p.name)}</div>
+              <div class="rl">${esc(p.role)} · ${done}/${n} закрыто · в работе ${open} · ${Math.round(h)} ч</div>
+              <div class="hb" style="width:${Math.round(n/maxN*100)}%"><i style="background:${p.color}"></i></div>
+            </div>
+            <div class="nums">${n} задач<br>${Math.round(h)} ч</div>
+          </div>`).join('')}
+      </div></div>
+      <div class="panel"><h3>Задачи по эпикам</h3><div class="body" style="padding:0 0 8px">
+        ${byEpic.map(({k,e,n,done}) => `<div class="row-line"><span class="nm">${esc(e.title)}</span><span class="n">${done}/${n}</span>
+          <span class="track"><i style="width:${Math.round(done/n*100)}%;background:${e.color}"></i></span></div>`).join('')}
+      </div></div>
     </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>Ритм работы по неделям</h3>
-      <div class="body" style="padding:0 0 10px">
-        ${Object.entries(DATA.sprints).map(([k,s]) => {
-          const mine = cards.filter(c => c.sprint === k);
-          const d = mine.filter(c => c.status === 'done').length;
-          return `<div class="row-line">
-            <span class="nm"><b>${s.title}</b> — ${s.goal}</span>
-            <span class="n">${d}/${mine.length}</span>
-            <span class="track"><i style="width:${Math.round(d/mine.length*100)}%;background:#2563eb"></i></span>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>
-    <div class="panel" style="margin-top:14px">
-      <h3>Объём и оценка</h3>
-      <div class="body" style="padding:0 14px 14px;color:#475569;font-size:12.5px">
-        Оценка ${est} ч, факт ${Math.round(spent)} ч — отклонение ${Math.round((spent-est)/est*100)}%.
-        Два эпика вынесены за пределы этапа: CSV/XLSX-импорт и PWA с бэкендом — это перенос на этап 3,
-        а не срыв сроков: границы зафиксированы в ТЗ (P1/P2).
-      </div>
-    </div>`;
+    <div class="panel" style="margin-top:14px"><h3>Ритм работы по итерациям</h3><div class="body" style="padding:0 0 10px">
+      ${Object.entries(DATA.sprints).map(([k,s]) => {
+        const mine = cards.filter(c => c.sprint === k);
+        const d = mine.filter(c => c.status === 'done').length;
+        return `<div class="row-line"><span class="nm"><b>${esc(s.title)}</b> — ${esc(s.goal)}</span>
+          <span class="n">${d}/${mine.length}</span><span class="track"><i style="width:${mine.length?Math.round(d/mine.length*100):0}%;background:#2563eb"></i></span></div>`;
+      }).join('')}
+    </div></div>
+    <div class="panel" style="margin-top:14px"><h3>Журнал изменений</h3><div class="body" style="padding:0 14px 14px;color:#475569;font-size:12.5px">
+      В журнале ${(DATA.history||[]).length} записей: кто, когда и что изменил. Он пополняется автоматически при любом действии на доске.
+    </div></div>`;
 }
 
 function renderChips(){
   const cards = filtered();
   const done = cards.filter(c => c.status === 'done').length;
-  $('#chips').innerHTML = `
-    <span class="chip">Задач: <b>${cards.length}</b></span>
-    <span class="chip">Готово: <b>${done}</b> (${cards.length ? Math.round(done/cards.length*100) : 0}%)</span>
-    <span class="chip">Часы: <b>${Math.round(cards.reduce((s,c)=>s+c.spent,0))}</b></span>`;
+  const mode = API_MODE === 'server'
+    ? '<span class="mode server">командный режим · сервер</span>'
+    : '<span class="mode local" title="Изменения сохраняются в этом браузере. Чтобы работать вместе — запустите server.py">локальный режим · браузер</span>';
+  $('#chips').innerHTML = mode +
+    `<span class="chip">Задач: <b>${cards.length}</b></span>` +
+    `<span class="chip">Готово: <b>${done}</b> (${cards.length ? Math.round(done/cards.length*100) : 0}%)</span>` +
+    `<span class="chip">Часы: <b>${Math.round(cards.reduce((s,c)=>s+Number(c.spent||0),0))}</b></span>`;
 }
-
-function openModal(id){
-  const c = DATA.cards.find(x => x.id === id);
-  if(!c) return;
-  const p = person(c.assignee), e = epic(c.epic);
-  $('#mTitle').textContent = c.title;
-  $('#mSub').innerHTML = `${c.id} · ${DATA.sprints[c.sprint].title} · <span style="color:${e.color};font-weight:600">${e.title}</span>`;
-  $('#mFields').innerHTML = `
-    <div class="field"><div class="k">Исполнитель</div><div class="v">${p.short}</div></div>
-    <div class="field"><div class="k">Статус</div><div class="v"><span class="st ${c.status}">${ST_LABEL[c.status]}</span></div></div>
-    <div class="field"><div class="k">Создана</div><div class="v">${fmtShort(c.created)}</div></div>
-    <div class="field"><div class="k">Дедлайн</div><div class="v">${fmtShort(c.due)}</div></div>
-    <div class="field"><div class="k">Оценка</div><div class="v">${c.estimate} ч</div></div>
-    <div class="field"><div class="k">Затрачено</div><div class="v">${c.spent} ч</div></div>
-    <div class="field"><div class="k">Закрыта</div><div class="v">${c.done ? fmtShort(c.done) : '—'}</div></div>
-    <div class="field"><div class="k">Комментарии</div><div class="v">${c.comments.length}</div></div>`;
-  $('#mComments').innerHTML = c.comments.length
-    ? c.comments.map(cm => `<div class="cm">${avatar(cm.who)}
-        <div><div class="who">${person(cm.who).short}<span class="when">${fmtShort(cm.date)}</span></div>
-        <div class="body">${cm.text}</div></div></div>`).join('')
-    : `<div style="color:#94a3b8;font-size:12.5px;padding:8px 0">Комментариев нет</div>`;
-  $('#overlay').classList.add('open');
-}
-function closeModal(){ $('#overlay').classList.remove('open'); }
-$('#overlay').addEventListener('click', e => { if(e.target.id === 'overlay') closeModal(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
 
 function render(){
   renderSidebar();
   renderChips();
-  $('#sidebar').style.display = (state.tab === 'team') ? 'none' : '';
-  $('#viewTitle').textContent = {board:'Доска задач', list:'Список задач', feed:'Журнал работы', team:'Команда и метрики'}[state.tab];
-  $('#viewSub').textContent = state.tab === 'team'
+  $('#sidebar').style.display = (state.view === 'team') ? 'none' : '';
+  $('#viewTitle').textContent = { board:'Доска задач', list:'Список задач', feed:'Журнал работы', team:'Команда и метрики' }[state.view];
+  $('#viewSub').textContent = state.view === 'team'
     ? 'Состав команды, роли и распределение объёма'
-    : `${DATA.sprints['S4'].title} · ${filtered().length} задач в выборке`;
-  if(state.tab === 'board') renderBoard();
-  else if(state.tab === 'list') renderList();
-  else if(state.tab === 'feed') renderFeed();
+    : `${DATA.sprints[Object.keys(DATA.sprints)[Object.keys(DATA.sprints).length-1]].title} · ${filtered().length} задач в выборке`;
+  if (state.view === 'board') renderBoard();
+  else if (state.view === 'list') renderList();
+  else if (state.view === 'feed') renderFeed();
   else renderTeam();
 }
 
-$('#search').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
-$$('.topbar nav button').forEach(b => b.onclick = () => {
-  state.tab = b.dataset.tab;
-  $$('.topbar nav button').forEach(x => x.classList.toggle('active', x === b));
+/* ---------------- действия ---------------- */
+function moveCard(id, status){
+  const c = byId(id);
+  if (!c || c.status === status) return;
+  const from = ST_LABEL[c.status];
+  c.status = status;
+  c.done = status === 'done' ? today() : null;
+  const who = c.assignee === state.actor ? 'свою задачу' : 'задачу';
+  log('status', id, `${from} → ${ST_LABEL[status]}`);
+  persist(); render();
+  toast(`${c.id}: ${from} → ${ST_LABEL[status]}`);
+}
+
+function createCard(status){
+  const id = nextCardId();
+  const card = {
+    id, sprint: state.sprint !== 'all' ? state.sprint : Object.keys(DATA.sprints).slice(-1)[0],
+    epic: state.epic !== 'all' ? state.epic : 'E1', title: 'Новая задача',
+    assignee: state.actor, created: today(), due: today(), done: null,
+    status, estimate: 2, spent: 0, comments: []
+  };
+  DATA.cards.unshift(card);
+  log('create', id, 'создал(а) задачу');
+  log('assign', id, 'назначил(а) исполнителем: ' + person(state.actor).short);
+  persist(); render();
+  openCard(id, true);
+}
+
+function openCard(id, isNew){
+  const c = byId(id);
+  if (!c) return;
+  const newFlag = isNew === true;
+  const opts = (obj, sel) => Object.entries(obj).map(([k,v]) => {
+    const label = v.short || v.title || v.name || k;
+    return `<option value="${k}" ${k===sel?'selected':''}>${esc(label)}</option>`;
+  }).join('');
+
+  $('#mTitle').textContent = newFlag ? 'Новая задача' : c.title;
+  $('#mSub').innerHTML = `${c.id} · ${esc(DATA.sprints[c.sprint] ? DATA.sprints[c.sprint].title : c.sprint)}`;
+  $('#mBody').innerHTML = `
+    <div class="fields">
+      <div class="field wide"><label>Название</label><input id="fTitle" value="${esc(c.title)}"></div>
+      <div class="field"><label>Эпик</label><select id="fEpic">${opts(DATA.epics, c.epic)}</select></div>
+      <div class="field"><label>Спринт</label><select id="fSprint">${opts(DATA.sprints, c.sprint)}</select></div>
+      <div class="field"><label>Исполнитель</label><select id="fAssignee">${opts(DATA.people, c.assignee)}</select></div>
+      <div class="field"><label>Статус</label><select id="fStatus">${Object.entries(ST_LABEL).map(([k,v])=>`<option value="${k}" ${k===c.status?'selected':''}>${v}</option>`).join('')}</select></div>
+      <div class="field"><label>Создана</label><input type="date" id="fCreated" value="${c.created||''}"></div>
+      <div class="field"><label>Дедлайн</label><input type="date" id="fDue" value="${c.due||''}"></div>
+      <div class="field"><label>Оценка, ч</label><input type="number" step="0.5" min="0" id="fEstimate" value="${c.estimate||0}"></div>
+      <div class="field"><label>Факт, ч</label><input type="number" step="0.5" min="0" id="fSpent" value="${c.spent||0}"></div>
+      <div class="field"><label>Закрыта</label><input type="date" id="fDone" value="${c.done||''}"></div>
+      <div class="field"><label>Автор изменения</label><input value="${esc(person(state.actor).short)}" disabled></div>
+      <div class="field"><label>Комментарии</label><input value="${(c.comments||[]).length}" disabled></div>
+    </div>
+    <div style="font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#94a3b8;font-weight:700;margin:4px 0 6px">Обсуждение</div>
+    <div id="cmList">${(c.comments||[]).length ? c.comments.map(cm => `
+      <div class="cm">${avatar(cm.who)}
+        <div><div class="who">${esc(person(cm.who).short)}<span class="when">${fmtShort(cm.date)}</span></div>
+        <div class="body">${esc(cm.text)}</div></div>
+      </div>`).join('') : '<div style="color:#94a3b8;font-size:12.5px;padding:6px 0">Комментариев нет</div>'}</div>
+    <div class="cmbox">
+      <textarea id="cmInput" placeholder="Написать комментарий от имени «${esc(person(state.actor).short)}»…"></textarea>
+      <button class="btn ghost" id="cmAdd" style="align-self:flex-start">Отправить</button>
+    </div>
+    <div class="actions">
+      <button class="btn danger" id="btnDelete">${newFlag ? 'Отменить' : 'Удалить'}</button>
+      <button class="btn ghost" id="btnClose">Закрыть</button>
+      <button class="btn save" id="btnSave">Сохранить</button>
+    </div>`;
+
+  $('#mClose').onclick = closeModal;
+  $('#btnClose').onclick = closeModal;
+  $('#btnDelete').onclick = () => {
+    if (newFlag) { DATA.cards = DATA.cards.filter(x => x.id !== c.id); log('delete', c.id, ''); persist(); render(); closeModal(); return; }
+    if (!confirm('Удалить задачу ' + c.id + '? Действие попадёт в журнал.')) return;
+    DATA.cards = DATA.cards.filter(x => x.id !== c.id);
+    log('delete', c.id, '');
+    persist(); render(); closeModal(); toast('Задача удалена');
+  };
+  $('#cmAdd').onclick = () => {
+    const txt = $('#cmInput').value.trim();
+    if (!txt) return;
+    c.comments = c.comments || [];
+    c.comments.push({ date: today(), who: state.actor, text: txt });
+    log('comment', c.id, txt);
+    persist(); render();
+    openCard(c.id);
+    toast('Комментарий добавлен');
+  };
+  $('#btnSave').onclick = () => {
+    const changes = [];
+    const set = (field, value, label) => { if (String(c[field]) !== String(value)) { changes.push(label); c[field] = value; } };
+    set('title', $('#fTitle').value.trim() || 'Без названия', 'название');
+    set('epic', $('#fEpic').value, 'эпик');
+    set('sprint', $('#fSprint').value, 'спринт');
+    set('assignee', $('#fAssignee').value, 'исполнитель');
+    set('status', $('#fStatus').value, 'статус');
+    set('created', $('#fCreated').value, 'дата создания');
+    set('due', $('#fDue').value || null, 'дедлайн');
+    set('estimate', Number($('#fEstimate').value) || 0, 'оценка');
+    set('spent', Number($('#fSpent').value) || 0, 'факт');
+    set('done', $('#fDone').value || null, 'дата закрытия');
+    if (c.status === 'done' && !c.done) c.done = today();
+    if (c.status !== 'done') c.done = null;
+    if (changes.length) log('update', c.id, changes.join(', '));
+    persist(); render(); closeModal();
+    if (changes.length) toast('Сохранено: ' + changes.join(', '));
+  };
+  $('#overlay').classList.add('open');
+  setTimeout(() => { const el = $('#fTitle'); if (el) el.focus(); }, 30);
+}
+
+function closeModal(){ $('#overlay').classList.remove('open'); }
+
+/* ---------------- экспорт / импорт ---------------- */
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(DATA, null, 1)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'finsmart_board_' + today() + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Доска выгружена в JSON');
+}
+async function importJSON(file){
+  const txt = await file.text();
+  try {
+    const j = JSON.parse(txt);
+    if (!j || !Array.isArray(j.cards)) throw new Error('bad');
+    if (!confirm('Заменить текущую доску данными из файла? Текущая версия будет потеряна.')) return;
+    DATA = j;
+    log('import', '', '');
+    persist(); render();
+    toast('Доска загружена: ' + DATA.cards.length + ' задач');
+  } catch (e) { toast('Не удалось прочитать файл: нужен JSON доски'); }
+}
+
+/* ---------------- инициализация ---------------- */
+$('#actorSelect').innerHTML = Object.entries(DATA.people).map(([k,p]) =>
+  `<option value="${k}">${esc(p.short)} — ${esc(p.role)}</option>`).join('');
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  state.view = b.dataset.tab;
+  $$('#tabs button').forEach(x => x.classList.toggle('active', x === b));
   render();
 });
+$('#search').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
+$('#btnNew').onclick = () => createCard('backlog');
+$('#btnExport').onclick = exportJSON;
+$('#btnImport').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = e => { if (e.target.files[0]) importJSON(e.target.files[0]); e.target.value = ''; };
+$('#btnReset').onclick = () => {
+  if (!confirm('Вернуть исходные данные доски? Все изменения будут потеряны.')) return;
+  DATA = JSON.parse(JSON.stringify(SEED));
+  localStorage.removeItem('finsmart_board');
+  persist(); render(); toast('Доска сброшена к исходной');
+};
+$('#actorSelect').onchange = e => {
+  state.actor = e.target.value;
+  localStorage.setItem('finsmart_actor', state.actor);
+  render();
+  toast('Вы вошли как ' + person(state.actor).short);
+};
+$('#mClose').onclick = closeModal;
+$('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-$('#topAvatars').innerHTML = Object.keys(DATA.people).map(k => avatar(k)).join('');
-$('#topMeta').innerHTML = `Спринт 4 · 23.11–29.11.2026<br>обновлено 27.11.2026, 18:40`;
-render();
+(async function boot(){
+  const isServer = await Store.detect();
+  let loaded = null;
+  if (isServer) loaded = await Store.load();
+  if (!loaded) loaded = Store.local();
+  if (!loaded) loaded = await Store.staticFile();
+  if (loaded && Array.isArray(loaded.cards)) DATA = loaded;
+
+  state.actor = localStorage.getItem('finsmart_actor') || Object.keys(DATA.people)[0];
+  $('#actorSelect').value = state.actor;
+  $('#topAvatars').innerHTML = Object.keys(DATA.people).map(k => avatar(k)).join('');
+  $('#sync').innerHTML = isServer ? 'сервер · <b>подключено</b>' : 'браузер · <b>локально</b>';
+  render();
+  lastEventId = DATA.history && DATA.history[0] ? DATA.history[0].id : null;
+  setInterval(async () => {
+    if (API_MODE !== 'server' || document.hidden) return;
+    if ($('#overlay').classList.contains('open')) return;
+    try {
+      const r = await fetch('api/board', { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j || !Array.isArray(j.cards)) return;
+      const first = j.history && j.history[0] ? j.history[0].id : null;
+      if (first && first !== lastEventId) {
+        DATA = j;
+        lastEventId = first;
+        render();
+        toast('Доска обновлена другим участником');
+      }
+    } catch (e) {}
+  }, 8000);
+
+  window.BOARD = {
+    get data(){ return DATA; },
+    moveCard, createCard, openCard, log, persist, render,
+    setActor(id){ state.actor = id; $('#actorSelect').value = id; render(); }
+  };
+})();
 </script>
 </body>
 </html>
